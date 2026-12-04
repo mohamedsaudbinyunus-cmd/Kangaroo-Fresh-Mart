@@ -1,23 +1,23 @@
 {
- "name": "Kangaroo Fresh Mart Admin",
- "short_name": "KFM Admin",
- "start_url": "./admin.html",
- "scope": "./",
- "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#1d6a33",
- "icons": [
-  {
-   "src": "icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  }
- ]
+  "name": "Kangaroo Fresh Mart Admin",
+  "short_name": "KFM Admin",
+  "start_url": "./KFM_Advanced_Admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f7f3",
+  "theme_color": "#0b6b3a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }

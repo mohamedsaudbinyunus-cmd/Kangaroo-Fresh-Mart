@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kangaroo Fresh Mart – Fresh food, great value, everyday</title>
 <meta name="description" content="Order fresh vegetables, fruit, fish, dairy and groceries online from Kangaroo Fresh Mart. Pay by bKash, Nagad, card or cash. Pickup or delivery.">
-<meta name="theme-color" content="#1d6a33">
+<meta name="theme-color" content="#0b6b3a">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:type" content="website"><meta property="og:title" content="Kangaroo Fresh Mart – Fresh food, great value, everyday"><meta property="og:description" content="Order fresh vegetables, fruit, fish, dairy and groceries online. Pay by bKash, Nagad, card or cash.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Kangaroo Fresh">
@@ -362,6 +362,131 @@ dialog::backdrop{background:rgba(8,30,18,.45);backdrop-filter:blur(5px)}
 #ostban{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:200;max-width:92vw;background:#fff;color:#111;border-left:6px solid #d63a33;border-radius:12px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-weight:600;cursor:pointer}
 #ostban.ok{border-left-color:#2e9b4a}
 </style>
+<style id="kfm-v3">
+/* ===== KFM v3 · "Fresh Market" theme (added last, so it wins). Remove this whole <style> block to go back to the old look. ===== */
+:root{--g:#0b6b3a;--gb:#0b6b3a;--o:#ff7a1a;--y:#ffc233;--bg:#f4faf4;--card:#fff;--ink:#0f2418;--mute:#5b7063;--line:#e1ebe1;--tint:#eaf5ea;--hdr:rgba(255,255,255,.82);
+ --sh:0 1px 2px rgba(15,36,24,.04),0 12px 32px -14px rgba(11,107,58,.22);--r:22px;
+ --font:"Plus Jakarta Sans","Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--disp:var(--font)}
+:root[data-theme="dark"]{--g:#6fe3a2;--gb:#12a05a;--o:#ff8a3a;--bg:#07120b;--card:#0e1c14;--ink:#eaf6ee;--mute:#9bb2a3;--line:#1c3324;--tint:#0f2217;--hdr:rgba(7,18,11,.82);--sh:0 14px 34px -16px rgba(0,0,0,.8)}
+html{scroll-padding-top:90px}
+body{background:var(--bg)!important;background-image:radial-gradient(900px 420px at 100% 0,rgba(255,194,51,.10),transparent 60%),radial-gradient(800px 420px at 0 30%,rgba(46,204,113,.08),transparent 60%)!important;background-attachment:fixed!important;font-family:var(--font);letter-spacing:-.003em}
+:root[data-theme="dark"] body{background-image:radial-gradient(900px 420px at 100% 0,rgba(255,194,51,.05),transparent 60%),radial-gradient(800px 420px at 0 30%,rgba(46,204,113,.06),transparent 60%)!important}
+h1,h2,h3,.brand b{font-family:var(--disp);letter-spacing:-.025em}
+/* announcement */
+.ann{background:linear-gradient(90deg,var(--y),#ffb02e);color:#3b2800;font-weight:800;letter-spacing:.01em}
+/* header */
+header{background:var(--hdr);border-bottom:1px solid var(--line);box-shadow:0 8px 28px -22px rgba(11,107,58,.6)}
+.nav{height:72px}
+.brand b{color:var(--g);font-weight:800}
+.nav .l{color:var(--mute);font-weight:700;padding:9px 14px}
+.nav .l:hover{background:var(--tint);color:var(--g)}
+.pill{background:var(--card);border:1px solid var(--line);height:42px;font-weight:700;transition:transform .15s,box-shadow .2s,background .2s}
+.pill:hover{background:var(--tint)}
+.pill.o{background:linear-gradient(135deg,#ff9a3c,#ff6a00);border-color:transparent;color:#fff}
+.pill.g{background:linear-gradient(135deg,#12a05a,#0b6b3a);border-color:transparent;color:#fff;box-shadow:0 10px 20px -10px rgba(11,107,58,.8)}
+.badge{background:var(--y);color:#3b2800;font-weight:800}
+/* hero */
+.hero{background:radial-gradient(900px 520px at 92% -12%,rgba(255,194,51,.38),transparent 60%),radial-gradient(760px 520px at -6% 110%,rgba(46,204,113,.30),transparent 62%),linear-gradient(160deg,#04472a 0%,#0b6b3a 58%,#0e7c43 100%);color:#fff}
+:root[data-theme="dark"] .hero{background:radial-gradient(900px 520px at 92% -12%,rgba(255,194,51,.16),transparent 60%),radial-gradient(760px 520px at -6% 110%,rgba(46,204,113,.18),transparent 62%),linear-gradient(160deg,#03281a 0%,#073d25 60%,#0a4a2c 100%)}
+.hero::before{content:"";position:absolute;inset:0;width:auto;height:auto;right:0;left:0;top:0;bottom:0;border-radius:0;background:radial-gradient(rgba(255,255,255,.10) 1.4px,transparent 1.6px) 0 0/24px 24px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero::after{display:none}
+.hero h1{font-size:clamp(42px,6.6vw,78px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+.hero h1 span:nth-child(1){color:#fff}.hero h1 span:nth-child(2){color:var(--y)}.hero h1 span:nth-child(3){color:#ffb36b}
+.hero p.lead{color:rgba(255,255,255,.88);font-size:19px}
+.sf{background:#fff;border:0;box-shadow:0 26px 50px -22px rgba(0,0,0,.55);padding:7px}
+.sf input{color:#0f2418}.sf input::placeholder{color:#7b8d80}
+.sf button{background:linear-gradient(135deg,#ff9a3c,#ff6a00);color:#fff}
+.sf .mic{background:none!important;color:#0f2418}
+.sug{color:var(--ink)}
+.chips span{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);box-shadow:none;font-weight:700}
+.orb::before{inset:1%;border:2px dashed rgba(255,255,255,.45);border-radius:20%;animation:spin 40s linear infinite}
+.orb::after,:root[data-theme="dark"] .orb::after{inset:8%;background:#fff;border-radius:14%;box-shadow:0 30px 60px -20px rgba(0,0,0,.5),0 0 0 12px rgba(255,255,255,.12)}
+.orb>img{filter:none;width:78%}
+.fl{background:#fff;box-shadow:0 14px 28px -12px rgba(0,0,0,.45)}
+.wave{fill:var(--bg)}
+/* stats */
+.stats{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 60px -34px rgba(11,107,58,.55)}
+.stats b{color:var(--g);font-family:var(--disp);font-weight:800}
+.stats>div{position:relative}
+.stats>div+div::before{content:"";position:absolute;left:-6px;top:15%;height:70%;width:1px;background:var(--line)}
+/* section headings */
+section{padding:60px 0}
+.hd h2,h2{color:var(--ink);font-weight:800;letter-spacing:-.03em}
+.band h2{color:#fff}
+.hd h2::after{width:46px;height:5px;background:linear-gradient(90deg,var(--o),var(--y))}
+.hd p{font-size:16px}
+/* categories */
+.cats{gap:10px;padding:6px 2px 14px}
+.cat{width:auto;min-width:96px;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:12px 14px;color:var(--ink);box-shadow:none}
+.cat:hover{border-color:var(--gb);transform:translateY(-2px);box-shadow:var(--sh)}
+.cat.on{background:var(--gb);border-color:var(--gb);color:#fff;box-shadow:0 14px 26px -14px rgba(11,107,58,.9)}
+.cat .ph{background:var(--tint)}.cat.on .ph{background:rgba(255,255,255,.2)}
+/* tools */
+.tools input,.tools select,.f input,.f select,.f textarea{background:var(--card);border:1.5px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+.tools input:focus,.tools select:focus,.f input:focus,.f select:focus,.f textarea:focus,.cpn input:focus{outline:0;border-color:var(--gb);box-shadow:0 0 0 4px rgba(18,160,90,.18)}
+/* product cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:10px 10px 14px;box-shadow:none}
+.card:hover{transform:translateY(-5px);border-color:transparent;box-shadow:var(--sh)}
+.card .im{border-radius:18px;background:var(--tint)}
+.card h3{font-family:var(--font);font-weight:700;font-size:16.5px;color:var(--ink)}
+.card small{color:var(--mute)}
+.bd{background:linear-gradient(135deg,#ff5a4f,#ff8a1a);font-weight:800;box-shadow:0 6px 14px -6px rgba(255,90,79,.8)}
+.pr strong{color:var(--g);font-family:var(--disp);font-size:22px}
+.add{background:linear-gradient(135deg,#ff9a3c,#ff6a00);border-radius:14px;box-shadow:0 12px 22px -12px rgba(255,106,0,.85);font-weight:800}
+.add:disabled{background:var(--line);color:var(--mute);box-shadow:none}
+.step{background:var(--tint);border-radius:14px}
+.step button{background:var(--gb);border-radius:11px}
+.fav{background:var(--card)}
+.sz{background:var(--card);border-color:var(--line)}.sz.on{background:var(--gb);border-color:var(--gb)}
+.btn{background:linear-gradient(135deg,#ff9a3c,#ff6a00);border-radius:14px;box-shadow:0 14px 26px -14px rgba(255,106,0,.9)}
+.btn.alt{background:transparent;color:var(--g);border:2px solid var(--g);box-shadow:none}
+.pill.more{background:var(--card)}
+/* how it works */
+#how,#visit{background:var(--tint)!important}
+.st{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:none}
+.st::before{background:linear-gradient(135deg,var(--o),var(--y));color:#fff}
+.st h3{color:var(--ink)}
+/* why band */
+.band{background:radial-gradient(700px 400px at 100% 0,rgba(255,194,51,.25),transparent 60%),linear-gradient(135deg,#04472a,#0b6b3a)}
+.why h3{color:var(--y)}
+/* reviews / faq */
+.rc{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:24px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:none}
+details[open]{border-color:var(--gb)}
+summary::after{color:var(--o)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px}
+.info dt{color:var(--g)}
+/* footer */
+footer{background:radial-gradient(700px 300px at 90% 0,rgba(255,194,51,.12),transparent 60%),linear-gradient(160deg,#05301c,#021a0f);color:#cfe3d6}
+/* basket drawer + dialogs */
+#drawer{background:var(--card);border-radius:28px 0 0 28px}
+.dh{border-bottom:1px solid var(--line)}
+.dh h2{color:var(--ink)}
+#items li{border-bottom:1px solid var(--line)}
+.bar i{background:linear-gradient(90deg,var(--y),var(--o))}
+.sum .t{font-family:var(--disp)}
+.payb{background:var(--tint);border:1px dashed var(--line)}
+.pmo{background:var(--card);border:1.5px solid var(--line);border-radius:14px}
+.pmo.on{border-color:var(--gb);background:var(--tint)}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:28px}
+#bar{background:linear-gradient(135deg,#12a05a,#0b6b3a);border-radius:20px;box-shadow:0 18px 36px -12px rgba(11,107,58,.8)}
+#up{background:linear-gradient(135deg,#ff9a3c,#ff6a00)}
+#toast div{background:var(--ink);color:var(--bg)}
+#prog{background:linear-gradient(90deg,var(--y),var(--o))}
+::selection{background:var(--y);color:#2a2000}
+:root[data-theme="dark"] .chips span{background:rgba(255,255,255,.1)}
+:root[data-theme="dark"] .card .im,:root[data-theme="dark"] .cat .ph{background:var(--tint)}
+:root[data-theme="dark"] .sf{background:#f2f8f3}
+[data-theme="dark"] .brand img{background:#fff;border-radius:12px;padding:3px}
+@media(max-width:760px){
+ .nav{height:64px}
+ .hero h1{font-size:clamp(38px,11vw,54px)}
+ section{padding:44px 0}
+ .card{border-radius:20px;padding:8px 8px 12px}
+ .stats>div+div::before{display:none}
+ #drawer{border-radius:0}
+}
+</style>
 </head><body>
 <div id="prog"></div>
 <div class="ann" id="ann"></div>
@@ -369,7 +494,7 @@ dialog::backdrop{background:rgba(8,30,18,.45);backdrop-filter:blur(5px)}
 <a class="brand" href="#top"><img data-logo alt=""><b>Kangaroo Fresh Mart</b></a>
 <a class="l" href="#shop" data-i="nshop"></a><a class="l" href="#deals" data-i="ndeals"></a><a class="l" href="#how" data-i="nhow"></a><a class="l" href="#reviews" data-i="nrev"></a><a class="l" href="#faq" data-i="nfaq"></a><a class="l" href="#visit" data-i="nvisit"></a>
 <select class="pill" id="lang" aria-label="Language"></select>
-<button class="pill" id="theme" aria-label="Dark mode">🌙</button>
+<button class="pill" id="theme" aria-label="Dark mode">💤</button>
 <button class="pill o hide" id="accb"></button>
 <button class="pill g" id="cartb"><span data-i="basket"></span><span class="badge" id="n">0</span></button>
 </div></header>
@@ -920,8 +1045,8 @@ const CONFIG={
    A wallet or bank is hidden until you replace the XXXX placeholders, so customers never see a wrong number.
    To hide a method completely add on:false */
 const PAY=[
- {k:"nagad",en:"Nagad",bn:"নগদ",e:"🟠",type:"wallet",num:CONFIG.nagad},
- {k:"bkash",en:"bKash",bn:"বিকাশ",e:"💗",type:"wallet",num:"01873825437"},
+ {k:"nagad",en:"Nagad",bn:"নগদ",e:"😀",type:"wallet",num:CONFIG.nagad},
+ {k:"bkash",en:"bKash",bn:"বিকাশ",e:"🅱️",type:"wallet",num:"01873825437"},
  {k:"rocket",en:"Rocket",bn:"রকেট",e:"🟣",type:"wallet",num:"01XXXXXXXXXX"},
  {k:"upay",en:"Upay",bn:"উপায়",e:"🟡",type:"wallet",num:"01XXXXXXXXX"},
  {k:"bank",en:"Bank transfer",bn:"ব্যাংক ট্রান্সফার",e:"🏦",type:"bank",info:"Bank XXXX · A/C name XXXX · A/C no XXXX · Branch XXXX"},
@@ -1228,8 +1353,8 @@ $("dm").onchange=togg;$("pm").onchange=togg;$("place").onclick=place;
 $("cpy").onclick=function(){{const m=curPay();if(m.type==="gateway"){window.open(m.url.replace("{amount}",totals().total),"_blank","noopener");return}const v=m.num||m.info;try{navigator.clipboard.writeText(v);this.textContent=t("copied")}catch(e){prompt(m.en,v)}}};
 $("accb").onclick=openAcc;
 $("lang").onchange=function(){ui=this.value;lang=ui==="bn"?"bn":"en";store("kfm_ui",ui);applyLang()};
-$("theme").onclick=()=>{const d=document.documentElement,n=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=n;try{localStorage.setItem("kfm_theme",n)}catch(e){}$("theme").textContent=n==="dark"?"☀️":"🌙"};
-$("theme").textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";
+$("theme").onclick=()=>{const d=document.documentElement,n=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=n;try{localStorage.setItem("kfm_theme",n)}catch(e){}$("theme").textContent=n==="dark"?"☀️":""};
+$("theme").textContent=document.documentElement.dataset.theme==="dark"?"☀️":"";
 
 document.querySelectorAll("[data-logo]").forEach(i=>i.src=LOGO);
 $("addr").textContent=CONFIG.address;$("hrs").textContent=CONFIG.hours;
