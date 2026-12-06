@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamedsaudbinyunus-cmd.github.io/Kangaroo-Fresh-Mart/sitemap.xml
