@@ -195,6 +195,32 @@ details summary{color:#1d4a30;font-weight:700}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
+<style id="kfm-v4">
+/* KFM v4 · customers page */
+.cwho{display:flex;align-items:center;gap:10px}
+.cav{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ffc233,#ff7a1a);color:#3b2800;display:grid;place-items:center;font-weight:800}
+.cav.big{width:56px;height:56px;font-size:24px}
+.cb{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:800;margin-left:6px;vertical-align:middle}
+.cb.vip{background:#fff1c7;color:#8a5a00}.cb.repeat{background:#dff3e6;color:#0b6b3a}.cb.new{background:#dbeafe;color:#1d4ed8}.cb.lapsed{background:#eceff1;color:#546e7a}
+.cdo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+#cd{width:min(620px,94vw)}
+#cd .stats{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+#cd .stats b{font-size:19px;white-space:nowrap}#cd .stats div{padding:12px 12px 12px 16px!important}
+a.btn{text-decoration:none;display:inline-block;color:#fff}a.btn.alt{color:#1d4a30!important}
+</style>
+<style id="kfm-v5">
+/* KFM v5 · dashboard, tools */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}
+.dgrid .card{margin-bottom:0!important}
+.dsvg{width:100%;height:auto;display:block}
+.drow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.drow:last-child{border-bottom:0}
+.dn{flex:none;width:24px;height:24px;border-radius:50%;background:#eaf5ea;color:#0b6b3a;display:grid;place-items:center;font-weight:800;font-size:12px}
+.dbar{height:7px;background:#eaf5ea;border-radius:9px;overflow:hidden;margin-top:4px}
+.dbar i{display:block;height:100%;background:linear-gradient(90deg,#ffc233,#ff7a1a);border-radius:9px}
+button:disabled{opacity:.5;cursor:default}
+#bct{width:100%;margin-top:6px}
+</style>
 </head><body>
 
 <section id="login" class="card">
@@ -280,7 +306,11 @@ const K={mode:cloud?"cloud":"local",
  async photo(id){if(cloud)return req("GET","photos/"+id);return jget("kfmx_ph",{})[id]||null},
  async putPhoto(id,d){if(cloud)await req("PUT","photos/"+id,d,true);else{const p=jget("kfmx_ph",{});p[id]=d;jset("kfmx_ph",p)}bc&&bc.postMessage("store")},
  async addOrder(o){o=Object.assign({status:"Pending",created:Date.now()},o);if(cloud)return req("POST","orders",o);const a=jget("kfmx_orders",[]);o.id="L"+Date.now();a.push(o);jset("kfmx_orders",a)},
- async orders(){if(cloud)return list(await req("GET","orders",undefined,true));return jget("kfmx_orders",[])},
+ async addCustomer(c){c=Object.assign({created:Date.now()},c);delete c.type;if(cloud)return req("POST","customers",c);const a=jget("kfmx_cust",[]);c.id="C"+Date.now();a.push(c);jset("kfmx_cust",a)},
+  async customers(){if(cloud)return list(await req("GET","customers",undefined,true));return jget("kfmx_cust",[])},
+  async notes(){if(cloud)return (await req("GET","customerNotes",undefined,true))||{};return jget("kfmx_cnotes",{})},
+  async setNote(k,t){k=String(k).replace(/[.#$\[\]\/]/g,"_");if(cloud)return t?req("PUT","customerNotes/"+encodeURIComponent(k),{t:t,u:Date.now()},true):req("DELETE","customerNotes/"+encodeURIComponent(k),undefined,true);const m=jget("kfmx_cnotes",{});if(t)m[k]={t:t};else delete m[k];jset("kfmx_cnotes",m)},
+  async orders(){if(cloud)return list(await req("GET","orders",undefined,true));return jget("kfmx_orders",[])},
  async setOrder(id,patch){if(cloud)return req("PATCH","orders/"+id,patch,true);const a=jget("kfmx_orders",[]),o=a.find(x=>x.id===id);if(o)Object.assign(o,patch);jset("kfmx_orders",a)},
  async setStatus(no,s,n){const v={s,n:n||"",t:Date.now()};if(cloud)return req("PUT","orderStatus/"+encodeURIComponent(no),v,true);const m=jget("kfmx_ost",{});m[no]=v;jset("kfmx_ost",m)},
  async statuses(nos){if(!cloud){const m=jget("kfmx_ost",{}),r={};nos.forEach(n=>{if(m[n])r[n]=m[n]});return r}const r={};await Promise.all(nos.slice(0,20).map(async n=>{try{const v=await req("GET","orderStatus/"+encodeURIComponent(n));if(v&&v.s)r[n]=v}catch(e){}}));return r},
@@ -654,7 +684,7 @@ const KFM_PRODUCTS=[
 </script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TABS=[["orders","📦 Orders"],["products","🛒 Products & photos"],["offers","🏷 Offers & coupons"],["settings","⚙ Store settings"],["reviews","⭐ Reviews"]];
+const TABS=[["dash","📊 Dashboard"],["orders","📦 Orders"],["customers","👥 Customers"],["tools","🧰 Tools"],["products","🛒 Products & photos"],["offers","🏷 Offers & coupons"],["settings","⚙ Store settings"],["reviews","⭐ Reviews"]];
 let S={},tab="orders",shown=60,q="",cat="all",ORD=[],PEND=[],tm,photoFor=null;
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
 let om=(()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()})(),of="all";
@@ -675,9 +705,9 @@ async function boot(){
   const hosted=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   if(KFM.mode==="local"){const w=$("warn");w.hidden=false;w.style.background=hosted?"#fdecea":"#fff6dc";w.style.color=hosted?"#9b1c12":"#7a5600";w.innerHTML=hosted?"<b>⚠ Changes will NOT reach your customers.</b> This site is published in Local mode, so each visitor only sees their own browser's data. Set up Cloud mode (kfm-config.js, see SETUP.txt) so everything you add or delete goes live for everyone.":"<b>Local test mode.</b> Changes show only in this browser. To make them live for all customers, set up Cloud mode (SETUP.txt) before publishing."}
   $("tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}${t[0]==="orders"?'<span class="nb" id="nb" hidden></span>':""}</button>`).join("");
-  go("orders");initAlerts();pollOrders();setInterval(pollOrders,15000);
+  go("dash");initAlerts();pollOrders();setInterval(pollOrders,15000);
 }
-function go(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({orders:vOrders,products:vProducts,offers:vOffers,settings:vSettings,reviews:vReviews})[t]()}
+function go(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({dash:vDash,tools:vTools,orders:vOrders,customers:vCustomers,products:vProducts,offers:vOffers,settings:vSettings,reviews:vReviews})[t]()}
 $("tabs").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
 function commit(){$("st").textContent="Saving…";clearTimeout(tm);tm=setTimeout(async()=>{try{await KFM.saveStore(S);$("st").textContent=KFM.mode==="cloud"?"Published ✓ live for everyone":"Saved (this browser only)"}catch(e){$("st").textContent="Save failed: "+e.message}},500)}
 
@@ -810,12 +840,134 @@ async function pollOrders(){let r;try{r=(await KFM.orders()).sort((a,b)=>(b.crea
  if(!polled){polled=true;if(!lastSeen){lastSeen=mx;localStorage.setItem("kfm_lastseen",mx)}}
  const fresh=ORD.filter(o=>(o.created||0)>lastSeen);
  if(fresh.length){lastSeen=mx;localStorage.setItem("kfm_lastseen",mx);alertNew(fresh)}
- updateBadge();drawOrders()}
+ updateBadge();drawOrders();if(tab==="customers")drawCust();if(tab==="dash")drawDash()}
 function bellLabel(){const b=$("bell");if(!b)return;b.textContent=("Notification"in window&&Notification.permission==="granted")?"🔔 Alerts on":"🔔 Enable alerts"}
 function initAlerts(){bellLabel();if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
  document.addEventListener("pointerdown",()=>{const c=ac();c&&c.resume&&c.resume()},{once:true});
  $("bell").onclick=async()=>{beep();if("Notification"in window&&Notification.permission==="default"){try{await Notification.requestPermission()}catch(e){}}bellLabel();toast("🔔 Test alert – you will hear this sound for every new order while this page is open.")}}
 function dl(n,t){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download=n;a.click()}
+
+/* ---- dashboard ---- */
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()};
+const LIVE=o=>o.status!=="Cancelled";
+function barSvg(v,lab,col,fmt,tt){const W=560,H=176,p=20,mx=Math.max(1,...v),bw=(W-p*2)/v.length;return `<svg viewBox="0 0 ${W} ${H}" class="dsvg" role="img">${v.map((x,i)=>{const h=Math.round((H-p-30)*x/mx),xx=p+i*bw;return `<g><title>${esc(tt?tt[i]:lab[i])}: ${fmt?fmt(x):x}</title><rect x="${(xx+bw*.15).toFixed(1)}" y="${H-p-h}" width="${(bw*.7).toFixed(1)}" height="${x?Math.max(h,3):0}" rx="5" fill="${col}"/>${lab[i]!==""?`<text x="${(xx+bw/2).toFixed(1)}" y="${H-5}" text-anchor="middle" font-size="11" fill="#62776a">${esc(lab[i])}</text>`:""}${x&&x===mx?`<text x="${(xx+bw/2).toFixed(1)}" y="${H-p-h-6}" text-anchor="middle" font-size="11" font-weight="700" fill="#0b6b3a">${fmt?fmt(x):x}</text>`:""}</g>`}).join("")}</svg>`}
+function parseLines(o){return String(o.items||"").split("\n").filter(Boolean).map(l=>{let m=l.match(/^(\d+)\s*×\s*(.*?)\s*\([^()]*\)\s*=\s*(.+)$/)||l.match(/^(\d+)\s*×\s*(.*?)\s*=\s*(.+)$/);return m?{q:+m[1],n:m[2].trim(),a:+String(m[3]).replace(/[^\d.]/g,"")||0}:null}).filter(Boolean)}
+function lowStock(){const out=[],ov=S.products||{},has=v=>v!==undefined&&v!==null&&v!=="";KFM_PRODUCTS.forEach(p=>{const o=ov[p.id]||{};if(o.deleted||o.hidden)return;const st=has(o.stock)?o.stock:p.stock;if(!has(st))return;if(+st<=5)out.push({n:o.en||p.en,st:+st})});(S.custom||[]).forEach(c=>{if(c.deleted||c.hidden||!has(c.stock))return;if(+c.stock<=5)out.push({n:c.en,st:+c.stock})});return out.sort((a,b)=>a.st-b.st)}
+function vDash(){$("main").innerHTML=`<div class="stats" id="dk"></div><div class="dgrid"><div class="card"><h2>Sales · last 14 days</h2><div id="dch"></div></div><div class="card"><h2>Busy hours <span class="mut" style="font-weight:500;font-size:13px">(last 30 days)</span></h2><div id="dhr"></div></div></div><div class="dgrid"><div class="card"><h2>🏆 Top products <span class="mut" style="font-weight:500;font-size:13px">(30 days)</span></h2><div id="dtp"></div></div><div class="card"><h2>👑 Top customers</h2><div id="dtc"></div></div></div><div class="dgrid"><div class="card"><h2>⚠ Low stock</h2><div id="dls"></div></div><div class="card"><h2>Payments &amp; status</h2><div id="dps"></div></div></div><div class="card"><h2>📋 Daily report</h2><p class="mut">A ready-to-send summary of today.</p><button class="btn" id="drep">Copy today's report</button> <button class="btn alt" id="dwa">Send on WhatsApp</button></div>`;
+ $("drep").onclick=()=>{const r=dayReport();try{navigator.clipboard.writeText(r);toast("Report copied")}catch(e){prompt("",r)}};
+ $("dwa").onclick=()=>window.open("https://wa.me/"+String((S.settings||{}).whatsapp||"").replace(/\D/g,"")+"?text="+encodeURIComponent(dayReport()),"_blank");
+ $("dls").onclick=e=>{const b=e.target.closest("[data-fx]");if(b){q=b.dataset.fx;cat="all";shown=60;go("products")}};
+ drawDash()}
+function dayReport(){const td=dkey(Date.now()),T=ORD.filter(o=>dkey(o.created||0)===td),L=T.filter(LIVE),sales=L.reduce((a,o)=>a+(+o.total||0),0),paid=L.filter(isPaid).reduce((a,o)=>a+(+o.total||0),0),pend=T.filter(o=>o.status==="Pending").length;
+ const tp={};L.forEach(o=>parseLines(o).forEach(x=>tp[x.n]=(tp[x.n]||0)+x.q));const top=Object.keys(tp).sort((a,b)=>tp[b]-tp[a]).slice(0,5).map(n=>tp[n]+"× "+n);
+ return "🦘 Kangaroo Fresh Mart – daily report\n"+new Date().toDateString()+"\n\nOrders: "+L.length+(T.length-L.length?" (+"+(T.length-L.length)+" cancelled)":"")+"\nSales: "+money(sales)+"\nPayment confirmed: "+money(paid)+"\nWaiting for confirmation: "+pend+(top.length?"\n\nBest sellers: "+top.join(", "):"")}
+function drawDash(){if(tab!=="dash"||!$("dk"))return;const now=Date.now(),D=864e5,td=dkey(now),live=ORD.filter(LIVE);
+ const sum=a=>a.reduce((x,o)=>x+(+o.total||0),0),conf=a=>sum(a.filter(isPaid));
+ const day=live.filter(o=>dkey(o.created||0)===td),wk=live.filter(o=>now-(o.created||0)<7*D),m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);const mo=live.filter(o=>(o.created||0)>=m0.getTime()),pend=ORD.filter(o=>o.status==="Pending");
+ $("dk").innerHTML=`<div><b>${money(sum(day))}</b><span class="mut">Today · ${day.length} orders</span></div><div><b>${money(sum(wk))}</b><span class="mut">Last 7 days · ${wk.length} orders</span></div><div><b>${money(sum(mo))}</b><span class="mut">This month · ${mo.length} orders</span></div><div><b>${pend.length}</b><span class="mut">Waiting · ${money(sum(pend))}</span></div><div><b>${money(conf(mo))}</b><span class="mut">Confirmed paid (month)</span></div>`;
+ const days=[],vals=[],labs=[];for(let i=13;i>=0;i--){const d=new Date(now-i*D);days.push(dkey(d));labs.push(String(d.getDate()))}
+ const byD={};live.forEach(o=>{const k=dkey(o.created||0);byD[k]=(byD[k]||0)+(+o.total||0)});days.forEach(k=>vals.push(byD[k]||0));
+ $("dch").innerHTML=live.length?barSvg(vals,labs,"#12a05a",money,days.map((k,i)=>new Date(now-(13-i)*D).toDateString())):'<p class="mut">No orders yet.</p>';
+ const hr=new Array(24).fill(0);live.filter(o=>now-(o.created||0)<30*D).forEach(o=>hr[new Date(o.created||0).getHours()]++);
+ $("dhr").innerHTML=hr.some(Boolean)?barSvg(hr,hr.map((_,i)=>i%3===0?String(i):""),"#ff9a3c"):'<p class="mut">No orders yet.</p>';
+ const tp={};live.filter(o=>now-(o.created||0)<30*D).forEach(o=>parseLines(o).forEach(x=>{const r=tp[x.n]||(tp[x.n]={q:0,a:0});r.q+=x.q;r.a+=x.a}));
+ const tl=Object.keys(tp).sort((a,b)=>tp[b].a-tp[a].a).slice(0,8),tm=tl.length?tp[tl[0]].a||1:1;
+ $("dtp").innerHTML=tl.length?tl.map((n,i)=>`<div class="drow"><span class="dn">${i+1}</span><div style="flex:1;min-width:0"><b>${esc(n)}</b><div class="dbar"><i style="width:${Math.max(4,Math.round(tp[n].a/tm*100))}%"></i></div></div><span class="mut">${tp[n].q}×</span><b>${money(tp[n].a)}</b></div>`).join(""):'<p class="mut">Best sellers appear after the first orders.</p>';
+ const tc=buildCus().filter(c=>c.n>0).sort((a,b)=>b.spent-a.spent).slice(0,5);
+ $("dtc").innerHTML=tc.length?tc.map((c,i)=>`<div class="drow"><span class="cav">${esc((c.name||"?").trim().charAt(0).toUpperCase())}</span><div style="flex:1;min-width:0"><b>${esc(c.name||"No name")}</b><br><small class="mut">${c.n} orders · ${ago(c.last)}</small></div><b>${money(c.spent)}</b></div>`).join(""):'<p class="mut">No customers yet.</p>';
+ const ls=lowStock();$("dls").innerHTML=ls.length?ls.slice(0,12).map(x=>`<div class="drow"><div style="flex:1"><b>${esc(x.n)}</b></div><span class="cb ${x.st===0?"lapsed":"vip"}">${x.st===0?"Sold out":x.st+" left"}</span><button class="btn alt sm" data-fx="${esc(x.n)}">Edit</button></div>`).join(""):'<p class="mut">✅ Nothing is running low. (Only products where you set a stock number are checked.)</p>';
+ const pay={},st={};ORD.forEach(o=>{const p=o.payment||"—";pay[p]=(pay[p]||0)+1;const s=o.status||"Pending";st[s]=(st[s]||0)+1});
+ const tot=ORD.length||1;$("dps").innerHTML=ORD.length?'<b>How customers pay</b>'+Object.keys(pay).sort((a,b)=>pay[b]-pay[a]).map(k=>`<div class="drow"><div style="flex:1;min-width:0">${esc(k)}<div class="dbar"><i style="width:${Math.round(pay[k]/tot*100)}%"></i></div></div><b>${pay[k]}</b></div>`).join("")+'<b style="display:block;margin-top:10px">Order status</b>'+Object.keys(st).map(k=>`<span class="cb ${k==="Delivered"||k==="Paid"?"repeat":k==="Cancelled"?"lapsed":"vip"}" style="margin:4px 6px 0 0">${esc(k)} · ${st[k]}</span>`).join(""):'<p class="mut">No orders yet.</p>'}
+
+/* ---- tools ---- */
+let PUNDO=null;
+function priceTargets(ck){const out=[],ov=S.products||{},has=v=>v!==undefined&&v!==null&&v!=="";KFM_PRODUCTS.forEach(p=>{const o=ov[p.id]||{};if(o.deleted||o.hidden)return;if(ck!=="all"&&p.cat!==ck)return;out.push({n:o.en||p.en,cur:+(has(o.p)?o.p:p.p),set:v=>{(S.products[p.id]=S.products[p.id]||{}).p=v},id:p.id,kind:"b"})});(S.custom||[]).forEach((c,i)=>{if(c.deleted||c.hidden)return;if(ck!=="all"&&c.cat!==ck)return;out.push({n:c.en,cur:+c.p||0,set:v=>{c.p=v},i,kind:"c"})});return out}
+function vTools(){const opts=['<option value="all">All products</option>'].concat(allCats().map(c=>`<option value="${esc(c.k)}">${esc(c.en)}</option>`)).join("");
+ $("main").innerHTML=`<div class="card"><h2>💲 Change many prices at once</h2><p class="mut">Raise or lower prices for a whole category in one go (for example +5% when costs go up, or −10% for a sale). You see a preview first and can undo.</p><div class="grid2"><div><label>Which products</label><select id="bpc">${opts}</select></div><div><label>Change by % (use − to lower)</label><input id="bpp" type="number" step="0.5" placeholder="e.g. 5 or -10"></div><div><label>Round to nearest</label><select id="bpr"><option value="1">৳1</option><option value="5">৳5</option><option value="10">৳10</option></select></div></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id="bpv">Preview</button><button class="btn" id="bpa">Apply</button><button class="btn alt" id="bpu" ${PUNDO?"":"disabled"}>Undo last change</button></div><div id="bpo" style="margin-top:10px"></div></div>
+ <div class="card"><h2>🧺 Packing list</h2><p class="mut">Prints everything you need to pack for orders that are not delivered yet (waiting or paid), plus one slip per order.</p><button class="btn" id="pkl">Print packing list</button></div>
+ <div class="card"><h2>💾 Backup &amp; restore</h2><p class="mut">Download a copy of your shop settings, products, prices, offers and coupons. Keep it safe. You can restore it later (this does not include orders).</p><button class="btn" id="bkd">Download backup</button> <button class="btn alt" id="bkr">Restore from backup…</button><input type="file" id="bkf" accept="application/json,.json" hidden><p class="hint" id="bkm"></p></div>`;
+ const calc=()=>{const pct=parseFloat($("bpp").value),step=+$("bpr").value||1;if(!isFinite(pct)||pct===0)return null;return priceTargets($("bpc").value).map(t=>({t,nw:Math.max(step,Math.round(t.cur*(1+pct/100)/step)*step)})).filter(x=>x.t.cur>0)};
+ $("bpv").onclick=()=>{const r=calc();$("bpo").innerHTML=r?`<p><b>${r.length}</b> products will change. Examples:</p>`+r.slice(0,5).map(x=>`<div class="cdo"><span>${esc(x.t.n)}</span><span>${money(x.t.cur)} → <b>${money(x.nw)}</b></span></div>`).join(""):'<p class="err">Type a percentage first (not 0).</p>'};
+ $("bpa").onclick=()=>{const r=calc();if(!r||!r.length){$("bpo").innerHTML='<p class="err">Type a percentage first (not 0).</p>';return}if(!confirm("Change the price of "+r.length+" products by "+$("bpp").value+"%?"))return;
+  PUNDO=r.map(x=>({kind:x.t.kind,id:x.t.id,i:x.t.i,prev:x.t.kind==="b"?(S.products[x.t.id]||{}).p:x.t.cur}));r.forEach(x=>x.t.set(x.nw));commit();toast("Prices updated ✓ ("+r.length+")");vTools()};
+ $("bpu").onclick=()=>{if(!PUNDO)return;PUNDO.forEach(u=>{if(u.kind==="b"){const o=S.products[u.id]=S.products[u.id]||{};if(u.prev===undefined)delete o.p;else o.p=u.prev;if(!Object.keys(o).length)delete S.products[u.id]}else if(S.custom[u.i])S.custom[u.i].p=u.prev});PUNDO=null;commit();toast("Undone ✓");vTools()};
+ $("pkl").onclick=packList;
+ $("bkd").onclick=()=>{const b=new Blob([JSON.stringify({kfm:1,saved:new Date().toISOString(),store:S},null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="kangaroo-backup-"+new Date().toISOString().slice(0,10)+".json";a.click()};
+ $("bkr").onclick=()=>$("bkf").click();
+ $("bkf").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||!j.store||typeof j.store!=="object")throw new Error("This is not a Kangaroo backup file.");if(!confirm("Replace your current shop data with this backup from "+(j.saved||"").slice(0,10)+"?"))return;S=j.store;["products","settings","offer","coupons"].forEach(k=>S[k]=S[k]||{});["custom","reviews","cats"].forEach(k=>S[k]=S[k]||[]);S.barcodes=S.barcodes||{};commit();$("bkm").textContent="Restored ✓ – check the Products tab.";toast("Backup restored ✓")}catch(er){$("bkm").textContent="Could not restore: "+er.message}};r.readAsText(f);e.target.value=""}}
+function printHtml(html){const f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);const d=f.contentDocument;d.open();d.write(html);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),2000)},350)}
+function packList(){const L=ORD.filter(o=>o.status==="Pending"||o.status==="Paid").sort((a,b)=>(a.created||0)-(b.created||0));if(!L.length){toast("No orders to pack right now");return}
+ const agg={};L.forEach(o=>parseLines(o).forEach(x=>agg[x.n]=(agg[x.n]||0)+x.q));
+ const e=esc,css="body{font:14px/1.4 system-ui,sans-serif;margin:16px;color:#111}h1{font-size:20px;margin:0}h2{font-size:16px;margin:18px 0 6px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:5px 6px;text-align:left}.o{border:1px dashed #888;border-radius:8px;padding:10px;margin:10px 0;page-break-inside:avoid}";
+ printHtml("<!doctype html><meta charset=utf-8><title>Packing list</title><style>"+css+"</style><h1>🦘 Packing list · "+new Date().toLocaleString()+"</h1><p>"+L.length+" orders</p><h2>Everything to pack</h2><table><tr><th>Item</th><th>Qty</th></tr>"+Object.keys(agg).sort().map(n=>"<tr><td>☐ "+e(n)+"</td><td><b>"+agg[n]+"</b></td></tr>").join("")+"</table><h2>Per order</h2>"+L.map(o=>"<div class=o><b>"+e(o.orderno||o.id)+"</b> · "+e(o.name||"")+" · "+e(o.phone||"")+"<br>"+e(o.address||"")+"<br><small>"+e((o.mode||"")+" "+(o.when||""))+" · "+e(o.payment||"")+" · <b>"+money(o.total)+"</b>"+(o.note?" · Note: "+e(o.note):"")+"</small><br>"+e(String(o.items||"")).replace(/\n/g,"<br>")+"</div>").join(""))}
+
+/* ---- customers ---- */
+let CUS=[],SIGN=[],NOTES={},cq="",cseg="all",csort="spent";
+const phKey=p=>{let d=String(p||"").replace(/\D/g,"");if(d.startsWith("880"))d=d.slice(3);if(d.startsWith("0"))d=d.slice(1);return d};
+const fbk=k=>String(k).replace(/[.#$\[\]\/]/g,"_");
+const ago=t=>{if(!t)return"—";const d=Math.floor((Date.now()-t)/864e5);return d<=0?"Today":d===1?"Yesterday":d<30?d+" days ago":d<365?Math.floor(d/30)+" mo ago":Math.floor(d/365)+" yr ago"};
+function buildCus(){const m={};
+ const ent=k=>m[k]||(m[k]={key:k,name:"",phone:"",email:"",addr:"",ords:[],spent:0,n:0,cancelled:0,first:0,last:0,signup:0});
+ ORD.forEach(o=>{const k=phKey(o.phone)||("n:"+String(o.name||"").trim().toLowerCase());if(k==="n:")return;const c=ent(k);c.ords.push(o);
+  if(!c.name&&o.name)c.name=o.name;if(!c.phone&&o.phone)c.phone=o.phone;if(!c.email&&o.email)c.email=o.email;if(!c.addr&&o.address)c.addr=o.address;
+  if(o.status==="Cancelled"){c.cancelled++;return}
+  c.n++;c.spent+=+o.total||0;const t=o.created||0;if(!c.first||t<c.first)c.first=t;if(t>c.last)c.last=t});
+ SIGN.forEach(s=>{const k=phKey(s.phone)||(s.email?"e:"+String(s.email).toLowerCase():"");if(!k)return;const c=ent(k);c.signup=Math.max(c.signup,s.created||1);
+  if(!c.name&&s.name)c.name=s.name;if(!c.phone&&s.phone)c.phone=s.phone;if(!c.email&&s.email)c.email=s.email;if(!c.addr&&s.address)c.addr=s.address});
+ return Object.keys(m).map(k=>m[k])}
+function segOf(c){const s=[];if(c.n>=5||c.spent>=10000)s.push("vip");if(c.n>=2)s.push("repeat");if(c.n<=1)s.push("new");if(c.n>=1&&Date.now()-c.last>30*864e5)s.push("lapsed");return s}
+const SEGN={vip:"⭐ VIP",repeat:"Repeat",new:"New",lapsed:"Lapsed"};
+const waNum=p=>{const k=phKey(p);return k?"880"+k:""};
+function noteOf(c){return (NOTES[fbk(c.key)]||{}).t||""}
+function vCustomers(){
+ $("main").innerHTML=`<div class="stats" id="cst"></div><div class="card"><h2>Customers <button class="btn alt sm" id="cref">Refresh</button> <button class="btn alt sm" id="ccsv">Export (CSV)</button> <button class="btn alt sm" id="cbc">📣 Send offer</button></h2><p class="mut">Everyone who ordered or signed in on your shop. Tap a customer to see their orders, write a private note, or message them on WhatsApp.</p><div class="pills" id="cpl"></div><div class="grid2" style="margin-top:8px"><div><label>Search name, phone or address</label><input id="cqi" placeholder="Search…" value="${esc(cq)}"></div><div><label>Sort by</label><select id="cso"><option value="spent">Most spent</option><option value="n">Most orders</option><option value="last">Latest order</option><option value="name">Name A–Z</option></select></div></div><div class="tw"><table><thead><tr><th>Customer</th><th>Phone</th><th>Orders</th><th>Spent</th><th>Avg order</th><th>Last order</th><th></th></tr></thead><tbody id="ctb"></tbody></table></div><p class="mut" id="cnone"></p></div>`;
+ $("cso").value=csort;
+ $("cqi").oninput=e=>{cq=e.target.value;drawCust()};$("cso").onchange=e=>{csort=e.target.value;drawCust()};
+ $("cpl").onclick=e=>{const g=e.target.dataset.seg;if(g){cseg=g;drawCust()}};
+ $("cref").onclick=loadCus;$("ccsv").onclick=csvCus;$("cbc").onclick=openBc;
+ $("ctb").onclick=e=>{const b=e.target.closest("[data-cv]");if(b)openCus(b.dataset.cv)};
+ drawCust();loadCus()}
+async function loadCus(){try{SIGN=(await KFM.customers()).sort((a,b)=>(b.created||0)-(a.created||0))}catch(e){SIGN=[]}
+ try{NOTES=await KFM.notes()||{}}catch(e){NOTES={}}drawCust()}
+function drawCust(){if(tab!=="customers"||!$("ctb"))return;CUS=buildCus();
+ const buyers=CUS.filter(c=>c.n>0),tot=CUS.reduce((a,c)=>a+c.spent,0),ords=CUS.reduce((a,c)=>a+c.n,0),rep=buyers.filter(c=>c.n>=2).length;
+ const nm=new Date();nm.setDate(1);nm.setHours(0,0,0,0);const newM=CUS.filter(c=>(c.first||c.signup)>=nm.getTime()).length;
+ $("cst").innerHTML=`<div><b>${CUS.length}</b><span class="mut">Customers</span></div><div><b>${buyers.length?Math.round(rep/buyers.length*100):0}%</b><span class="mut">Come back (2+ orders)</span></div><div><b>${money(ords?tot/ords:0)}</b><span class="mut">Average order</span></div><div><b>${newM}</b><span class="mut">New this month</span></div><div><b>${money(tot)}</b><span class="mut">Total from customers</span></div>`;
+ const cnt={all:CUS.length};Object.keys(SEGN).forEach(k=>cnt[k]=CUS.filter(c=>segOf(c).includes(k)).length);
+ $("cpl").innerHTML=[["all","All"]].concat(Object.keys(SEGN).map(k=>[k,SEGN[k]])).map(x=>`<button class="pill${cseg===x[0]?" on":""}" data-seg="${x[0]}">${x[1]} (${cnt[x[0]]})</button>`).join("");
+ const w=cq.trim().toLowerCase();
+ let L=CUS.filter(c=>(cseg==="all"||segOf(c).includes(cseg))&&(!w||(c.name+" "+c.phone+" "+c.addr+" "+c.email).toLowerCase().includes(w)));
+ L.sort((a,b)=>csort==="n"?b.n-a.n:csort==="last"?(b.last||b.signup)-(a.last||a.signup):csort==="name"?String(a.name).localeCompare(String(b.name)):b.spent-a.spent);
+ CUSL=L;$("ctb").innerHTML=L.slice(0,300).map(c=>{const wa=waNum(c.phone);return `<tr><td><div class="cwho"><span class="cav">${esc((c.name||"?").trim().charAt(0).toUpperCase())}</span><div><b>${esc(c.name||"No name")}</b>${segOf(c).map(g=>`<span class="cb ${g}">${SEGN[g]}</span>`).join("")}${noteOf(c)?' <span title="Has a note">📝</span>':""}<br><small class="mut">${esc((c.addr||"").slice(0,48))}</small></div></div></td><td>${esc(c.phone||"—")}</td><td>${c.n}${c.cancelled?` <small class="mut">(+${c.cancelled} cancelled)</small>`:""}</td><td><b>${money(c.spent)}</b></td><td>${c.n?money(c.spent/c.n):"—"}</td><td>${ago(c.last||c.signup)}</td><td style="white-space:nowrap"><button class="btn sm" data-cv="${esc(c.key)}">View</button>${wa?` <a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/${wa}">💬</a>`:""}</td></tr>`}).join("");
+ $("cnone").textContent=L.length?(L.length>300?"Showing the first 300. Use search to narrow down.":""):(CUS.length?"No customers match this filter.":"No customers yet. They appear here after they order or sign in on the shop.")}
+function openCus(key){const c=CUS.find(x=>x.key===key);if(!c)return;
+ if(!$("cd")){document.body.insertAdjacentHTML("beforeend",'<dialog id="cd"><div class="dlg" id="cdb"></div></dialog>');$("cd").addEventListener("click",e=>{if(e.target.id==="cd")$("cd").close()})}
+ const wa=waNum(c.phone),ph=c.phone?"+880"+phKey(c.phone):"";
+ $("cdb").innerHTML=`<div class="cwho" style="margin-bottom:6px"><span class="cav big">${esc((c.name||"?").trim().charAt(0).toUpperCase())}</span><div><h2 style="margin:0">${esc(c.name||"No name")}</h2><div>${segOf(c).map(g=>`<span class="cb ${g}" style="margin:0 4px 0 0">${SEGN[g]}</span>`).join("")}</div></div></div>
+ <div class="stats" style="margin:12px 0"><div><b>${c.n}</b><span class="mut">Orders</span></div><div><b>${money(c.spent)}</b><span class="mut">Spent</span></div><div><b>${c.n?money(c.spent/c.n):"—"}</b><span class="mut">Average</span></div><div><b>${ago(c.last||c.signup)}</b><span class="mut">Last order</span></div></div>
+ <p style="margin:6px 0"><b>📞</b> ${esc(c.phone||"—")}${c.email?"<br><b>✉</b> "+esc(c.email):""}<br><b>📍</b> ${esc(c.addr||"No address saved")}<br><b>🗓</b> <span class="mut">Customer since ${c.first||c.signup?new Date(c.first||c.signup).toLocaleDateString():"—"}</span></p>
+ <div class="acts" style="position:static;padding:4px 0">${wa?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wa}">💬 WhatsApp</a>`:""}${ph?`<a class="btn alt" href="tel:${ph}">📞 Call</a>`:""}<button class="btn alt" id="ccp" type="button">Copy phone</button></div>
+ <label>Private note (only you can see this)</label><textarea id="cnote" rows="3" placeholder="e.g. Prefers morning delivery, no onions…">${esc(noteOf(c))}</textarea><p class="hint" id="cnh"></p>
+ <h2 style="margin:12px 0 4px;font-size:17px">Orders</h2><div id="cdo">${c.ords.length?c.ords.slice(0,20).map(o=>`<div class="cdo"><div><b>${esc(o.orderno||o.id)}</b> · ${new Date(o.created||0).toLocaleDateString()}<br><small class="mut">${esc(o.status||"Pending")}</small></div><div style="text-align:right"><b>${money(o.total)}</b> <button class="btn alt sm" data-ro="${esc(o.id)}" type="button">🧾</button></div></div>`).join(""):'<p class="mut">No orders yet — signed in only.</p>'}</div>
+ <div class="acts"><button class="btn alt" id="ccl" type="button">Close</button></div>`;
+ $("ccl").onclick=()=>$("cd").close();
+ $("ccp").onclick=()=>{try{navigator.clipboard.writeText(c.phone||"");toast("Phone copied")}catch(e){}};
+ $("cdo").onclick=e=>{const b=e.target.closest("[data-ro]");if(b){$("cd").close();openRc(b.dataset.ro)}};
+ $("cnote").onchange=async e=>{const v=e.target.value.trim();try{await KFM.setNote(c.key,v);if(v)NOTES[fbk(c.key)]={t:v};else delete NOTES[fbk(c.key)];$("cnh").textContent="Saved ✓";drawCust()}catch(er){$("cnh").textContent="Could not save note: "+er.message+" (see SETUP.txt – rules)"}};
+ $("cd").showModal()}
+function csvCus(){const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+ dl("customers.csv",["Name,Phone,Email,Address,Orders,Spent,Average,Last order,First order,Groups,Note"].concat(CUS.map(c=>[c.name,c.phone,c.email,c.addr,c.n,Math.round(c.spent),c.n?Math.round(c.spent/c.n):0,c.last?new Date(c.last).toISOString().slice(0,10):"",c.first?new Date(c.first).toISOString().slice(0,10):"",segOf(c).join("/"),noteOf(c)].map(q).join(","))).join("\n"))}
+
+
+/* ---- send offer to customers ---- */
+let BCSENT={},CUSL=[];
+function openBc(){if(!$("bcd")){document.body.insertAdjacentHTML("beforeend",'<dialog id="bcd"><div class="dlg" id="bcb"></div></dialog>');$("bcd").addEventListener("click",e=>{if(e.target.id==="bcd")$("bcd").close()})}
+ const L=CUSL.filter(c=>waNum(c.phone));
+ $("bcb").innerHTML=`<h2>📣 Send an offer</h2><p class="mut">For the ${L.length} customers in your current list who have a phone number. WhatsApp opens for each one and you tap Send. Use <b>{name}</b> for their first name.</p><textarea id="bct" rows="5">Hi {name}! 🦘 Fresh offers today at Kangaroo Fresh Mart. Order online and we will have it ready. Thank you!</textarea><div id="bcl" style="max-height:38vh;overflow:auto;margin-top:8px"></div><div class="acts"><button class="btn alt" id="bcx" type="button">Close</button></div>`;
+ const draw=()=>{const tx=$("bct").value;$("bcl").innerHTML=L.length?L.map(c=>{const nm=(c.name||"").trim().split(" ")[0]||"there",href="https://wa.me/"+waNum(c.phone)+"?text="+encodeURIComponent(tx.replace(/\{name\}/g,nm));return `<div class="cdo"><div><b>${esc(c.name||"No name")}</b><br><small class="mut">${esc(c.phone)}</small></div>${BCSENT[c.key]?'<span class="cb repeat">Sent ✓</span>':`<a class="btn sm" data-bw="${esc(c.key)}" target="_blank" rel="noopener" href="${href}">💬 Send</a>`}</div>`}).join(""):'<p class="mut">No customers with a phone number in this list.</p>'};
+ $("bct").oninput=draw;$("bcx").onclick=()=>$("bcd").close();
+ $("bcl").onclick=e=>{const b=e.target.closest("[data-bw]");if(b){BCSENT[b.dataset.bw]=1;setTimeout(draw,400)}};
+ draw();$("bcd").showModal()}
 
 /* ---- products ---- */
 function vProducts(){

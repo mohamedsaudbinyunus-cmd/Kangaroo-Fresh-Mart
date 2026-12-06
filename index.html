@@ -487,10 +487,74 @@ dialog{background:var(--card);color:var(--ink);border:0;border-radius:28px}
  #drawer{border-radius:0}
 }
 </style>
+<style id="kfm-v4">
+/* KFM v4 · customer profile button + panel */
+#accb{display:none!important}
+.prof{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--tint);color:var(--g);font:800 19px var(--font,system-ui);display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .15s,box-shadow .2s;margin-right:2px}
+.prof:hover{transform:scale(1.07)}
+.prof.in{background:linear-gradient(135deg,var(--y),var(--o));border-color:#fff;color:#3b2800;box-shadow:0 8px 18px -8px rgba(255,106,0,.9)}
+#acc{width:min(540px,94%);padding:0;overflow:hidden}
+#accbody{padding:22px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto}
+.pfh{display:flex;gap:14px;align-items:center}
+.pfh>div:nth-child(2){flex:1}
+.pfav{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,var(--y),var(--o));color:#3b2800;display:grid;place-items:center;font:800 30px var(--font,system-ui);flex:none;box-shadow:0 12px 24px -12px rgba(255,106,0,.9)}
+.pfh h2{margin:0;font-size:24px}
+.pfsub{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfmem{display:inline-flex;gap:6px;align-items:center;background:var(--tint);border-radius:99px;padding:3px 12px;font-weight:800;font-size:13px;margin-top:6px}
+.pfst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 12px}
+.pfst div{background:var(--tint);border-radius:18px;padding:12px 6px;text-align:center}
+.pfst b{display:block;font:800 21px var(--font,system-ui);color:var(--g)}
+.pfst span{font-size:12.5px;color:var(--mute);font-weight:700}
+.pfprog{margin-bottom:16px}.pfprog .bar{height:10px;margin:0 0 6px}
+.pft{display:flex;gap:4px;background:var(--tint);padding:5px;border-radius:99px;margin-bottom:14px}
+.pft button{flex:1;border:0;background:none;border-radius:99px;padding:9px 6px;font-weight:800;color:var(--mute);cursor:pointer}
+.pft button.on{background:var(--card);color:var(--g);box-shadow:var(--sh)}
+.pfl{font-size:13px;font-weight:700;color:var(--mute);margin:2px 0 -4px}
+.pfrow{display:flex;align-items:center;gap:8px;justify-content:flex-start;width:100%;height:auto;min-height:48px;padding:12px 16px;text-decoration:none;text-align:left;border-radius:16px}
+@media(max-width:520px){.prof{width:42px;height:42px}#accbody{padding:16px}.pfh h2{font-size:20px}}
+</style>
+<style id="kfm-v5">
+/* KFM v5 · order tracking, address book, order again, quick list, WhatsApp */
+.ordc{border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;background:var(--card)}
+.ordt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ordp{font-size:18px;color:var(--g)}
+.trk{display:flex;margin:14px 0 6px}
+.trk div{flex:1;text-align:center;position:relative;font-size:12px;font-weight:700;color:var(--mute)}
+.trk div::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:var(--line);margin:0 auto 5px;position:relative;z-index:1;border:3px solid var(--card);box-sizing:content-box;width:16px;height:16px}
+.trk div::after{content:"";position:absolute;top:11px;left:-50%;width:100%;height:4px;background:var(--line)}
+.trk div:first-child::after{display:none}
+.trk div.on{color:var(--g)}.trk div.on::before{background:var(--gb)}.trk div.on::after{background:var(--gb)}
+.trkx{margin:10px 0;padding:8px 12px;border-radius:12px;background:#fde8e6;color:#a1180f;font-weight:700;font-size:14px}
+.ordb{display:flex;gap:8px;margin-top:8px}.ordb .add{width:auto;flex:1}
+.abk{margin-top:6px;padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:8px}
+.abr{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--tint);border-radius:14px;padding:8px 10px;font-size:14px}
+.abl{display:inline-block;background:var(--card);border-radius:99px;padding:1px 8px;font-weight:800;font-size:12.5px;margin-right:4px}
+.abb{display:flex;gap:6px;flex:none}.abb .pill{height:34px;padding:0 10px;font-size:13px}
+.abn{display:grid;gap:8px}
+#addrsel{margin-bottom:0}
+.again{margin:0 0 18px}.again[hidden]{display:none}
+.again h3{font-size:19px;margin:0 0 10px;font-family:var(--font)}
+.agr{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.agi{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 12px 8px 8px;min-width:250px}
+.agi .ph{width:50px;height:50px;border-radius:14px;--fs:26px;flex:none}
+.agi b{display:block;font-size:14px;line-height:1.25}.agi small{color:var(--mute)}
+.agi .add,.agi .step{width:auto;min-width:76px;margin-left:auto;padding:8px 12px;flex:none}
+#ql{width:min(460px,94%)}
+.qlr{display:grid;gap:6px;margin-top:10px}
+.qlrow{display:flex;gap:6px;align-items:center;padding:8px 12px;border-radius:12px;font-size:14.5px}
+.qlrow span{margin-left:auto;font-weight:800}
+.qlrow.ok{background:var(--tint)}.qlrow.no{background:#fde8e6;color:#a1180f}
+#ql textarea{width:100%;font:inherit;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.wafab{position:fixed;left:14px;bottom:20px;z-index:29;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:25px;text-decoration:none;box-shadow:0 14px 26px -10px rgba(37,211,102,.9);transition:transform .15s}
+.wafab:hover{transform:scale(1.08)}
+@media(max-width:760px){.wafab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
+@media print{.wafab{display:none!important}}
+</style>
 </head><body>
 <div id="prog"></div>
 <div class="ann" id="ann"></div>
 <header><div class="wrap nav">
+<button class="prof" id="prof" type="button" aria-label="Profile"><span id="profav">👤</span></button>
 <a class="brand" href="#top"><img data-logo alt=""><b>Kangaroo Fresh Mart</b></a>
 <a class="l" href="#shop" data-i="nshop"></a><a class="l" href="#deals" data-i="ndeals"></a><a class="l" href="#how" data-i="nhow"></a><a class="l" href="#reviews" data-i="nrev"></a><a class="l" href="#faq" data-i="nfaq"></a><a class="l" href="#visit" data-i="nvisit"></a>
 <select class="pill" id="lang" aria-label="Language"></select>
@@ -581,7 +645,7 @@ dialog{background:var(--card);color:var(--ink);border:0;border-radius:28px}
 <div class="f">
 <input id="cn" data-ip="fn" autocomplete="name"><input id="cp" type="tel" data-ip="fp" autocomplete="tel">
 <select id="dm" aria-label="Delivery or pickup"></select>
-<textarea id="ca" rows="3" data-ip="fa" autocomplete="street-address"></textarea>
+<select id="addrsel" aria-label="Saved addresses" hidden></select><textarea id="ca" rows="3" data-ip="fa" autocomplete="street-address"></textarea>
 <select id="dy" aria-label="Day"></select><select id="tm" aria-label="Preferred time"></select>
 <select id="tp" aria-label="Rider tip"></select>
 <div class="pmt" id="pmt" role="radiogroup" aria-label="Payment"></div><select id="pm" hidden></select><p class="mut" id="pmn" hidden data-i="posn" style="margin:0;font-size:15px"></p>
@@ -644,7 +708,11 @@ const K={mode:cloud?"cloud":"local",
  async photo(id){if(cloud)return req("GET","photos/"+id);return jget("kfmx_ph",{})[id]||null},
  async putPhoto(id,d){if(cloud)await req("PUT","photos/"+id,d,true);else{const p=jget("kfmx_ph",{});p[id]=d;jset("kfmx_ph",p)}bc&&bc.postMessage("store")},
  async addOrder(o){o=Object.assign({status:"Pending",created:Date.now()},o);if(cloud)return req("POST","orders",o);const a=jget("kfmx_orders",[]);o.id="L"+Date.now();a.push(o);jset("kfmx_orders",a)},
- async orders(){if(cloud)return list(await req("GET","orders",undefined,true));return jget("kfmx_orders",[])},
+ async addCustomer(c){c=Object.assign({created:Date.now()},c);delete c.type;if(cloud)return req("POST","customers",c);const a=jget("kfmx_cust",[]);c.id="C"+Date.now();a.push(c);jset("kfmx_cust",a)},
+  async customers(){if(cloud)return list(await req("GET","customers",undefined,true));return jget("kfmx_cust",[])},
+  async notes(){if(cloud)return (await req("GET","customerNotes",undefined,true))||{};return jget("kfmx_cnotes",{})},
+  async setNote(k,t){k=String(k).replace(/[.#$\[\]\/]/g,"_");if(cloud)return t?req("PUT","customerNotes/"+encodeURIComponent(k),{t:t,u:Date.now()},true):req("DELETE","customerNotes/"+encodeURIComponent(k),undefined,true);const m=jget("kfmx_cnotes",{});if(t)m[k]={t:t};else delete m[k];jset("kfmx_cnotes",m)},
+  async orders(){if(cloud)return list(await req("GET","orders",undefined,true));return jget("kfmx_orders",[])},
  async setOrder(id,patch){if(cloud)return req("PATCH","orders/"+id,patch,true);const a=jget("kfmx_orders",[]),o=a.find(x=>x.id===id);if(o)Object.assign(o,patch);jset("kfmx_orders",a)},
  async setStatus(no,s,n){const v={s,n:n||"",t:Date.now()};if(cloud)return req("PUT","orderStatus/"+encodeURIComponent(no),v,true);const m=jget("kfmx_ost",{});m[no]=v;jset("kfmx_ost",m)},
  async statuses(nos){if(!cloud){const m=jget("kfmx_ost",{}),r={};nos.forEach(n=>{if(m[n])r[n]=m[n]});return r}const r={};await Promise.all(nos.slice(0,20).map(async n=>{try{const v=await req("GET","orderStatus/"+encodeURIComponent(n));if(v&&v.s)r[n]=v}catch(e){}}));return r},
@@ -1147,7 +1215,7 @@ function hit(p,q){const h=norm(p.en+" "+p.bn+" "+(p.g||"")),n=norm(q).trim();ret
 function list(){let a=PRODUCTS.filter(p=>(cat==="all"||p.cat===cat)&&(!onlySaved||W[p.id])&&(!q||hit(p,q)));
  if(sort==="lo")a.sort((x,y)=>x.p-y.p);else if(sort==="hi")a.sort((x,y)=>y.p-x.p);else if(sort==="deal")a.sort((x,y)=>(y.old?1-y.p/y.old:0)-(x.old?1-x.p/x.old:0));return a}
 function favUI(){document.querySelectorAll("[data-fav]").forEach(b=>{const on=!!W[b.dataset.fav];b.classList.toggle("on",on);b.textContent=on?"♥":"♡";b.setAttribute("aria-pressed",on)});$("sc").textContent=Object.keys(W).length}
-function renderGrid(){const a=list(),k=[cat,q,sort,onlySaved].join("|");if(k!==lastKey){lastKey=k;shown=24}
+function renderGrid(){renderAgain();const a=list(),k=[cat,q,sort,onlySaved].join("|");if(k!==lastKey){lastKey=k;shown=24}
  $("grid").innerHTML=a.length?a.slice(0,shown).map(card).join(""):`<p class="none">${t("none")}</p>`;$("count").textContent=t("cnt",{n:a.length});
  const m=$("more");m.hidden=a.length<=shown;m.textContent=t("more",{n:a.length-shown});favUI()}
 function renderDeals(){const d=PRODUCTS.filter(p=>p.old);$("deals").hidden=!d.length;$("dealrow").innerHTML=d.map(card).join("")}
@@ -1176,7 +1244,7 @@ function bump(){const b=$("cartb");b.classList.remove("bump");void b.offsetWidth
 function toast(m){const d=document.createElement("div");d.textContent=m;$("toast").appendChild(d);setTimeout(()=>d.remove(),1800)}
 
 function show(v){["cart","form","done"].forEach(x=>$("v-"+x).hidden=x!==v);$("drawer").classList.toggle("rdone",v==="done");if(v==="done")$("v-done").scrollTop=0}
-function openDrawer(v){show(v||"cart");$("drawer").classList.add("on");$("shade").classList.add("on");renderCart();document.body.style.overflow="hidden"}
+function openDrawer(v){fillAddrSel();show(v||"cart");$("drawer").classList.add("on");$("shade").classList.add("on");renderCart();document.body.style.overflow="hidden"}
 function closeDrawer(){$("drawer").classList.remove("on");$("shade").classList.remove("on");document.body.style.overflow="";renderCart()}
 function fillSel(id,opts){const s=$(id),v=s.value;s.innerHTML=opts.map(o=>`<option value="${o[0]}">${t(o[1])}</option>`).join("");if(v)s.value=v}
 function fill(){if(U){if(!$("cn").value)$("cn").value=U.name||"";if(!$("cp").value)$("cp").value=U.phone||"";if(!$("ca").value)$("ca").value=U.addr||""}}
@@ -1190,7 +1258,7 @@ function payUI(){const m=curPay();$("pay").hidden=!(m.type==="wallet"||m.type===
 function togg(){const pick=$("dm").value==="Pickup from store";$("ca").hidden=pick;$("tp").hidden=pick;payUI();renderCart()}
 
 function err(k){$("err").textContent=t(k);return false}
-function save(o){try{if(o&&o.type==="order")KFM.addOrder(o);else if(o&&o.type==="review")KFM.addReview(o)}catch(e){}
+function save(o){try{if(o&&o.type==="order")KFM.addOrder(o);else if(o&&o.type==="review")KFM.addReview(o);else if(o&&o.type==="customer"&&KFM.addCustomer){const r=KFM.addCustomer(o);r&&r.catch&&r.catch(()=>{})}}catch(e){}
  if(!CONFIG.sheetUrl)return;try{fetch(CONFIG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(o)})}catch(e){}}
 const C128=["212222", "222122", "222221", "121223", "121322", "131222", "122213", "122312", "132212", "221213", "221312", "231212", "112232", "122132", "122231", "113222", "123122", "123221", "223211", "221132", "221231", "213212", "223112", "312131", "311222", "321122", "321221", "312212", "322112", "322211", "212123", "212321", "232121", "111323", "131123", "131321", "112313", "132113", "132311", "211313", "231113", "231311", "112133", "112331", "132131", "113123", "113321", "133121", "313121", "211331", "231131", "213113", "213311", "213131", "311123", "311321", "331121", "312113", "312311", "332111", "314111", "221411", "431111", "111224", "111422", "121124", "121421", "141122", "141221", "112214", "112412", "122114", "122411", "142112", "142211", "241211", "221114", "413111", "241112", "134111", "111242", "121142", "121241", "114212", "124112", "124211", "411212", "421112", "421211", "212141", "214121", "412121", "111143", "111341", "131141", "114113", "114311", "411113", "411311", "113141", "114131", "311141", "411131", "211412", "211214", "211232", "2331112"];
 function c128bars(txt){const codes=[104];for(const ch of txt){const c=ch.charCodeAt(0)-32;if(c>=0&&c<=94)codes.push(c)}let sum=104;for(let k=1;k<codes.length;k++)sum+=k*codes[k];codes.push(sum%103,106);let x=10;const bars=[];codes.forEach(c=>{let on=true;for(const w of C128[c]){const n=+w;if(on)bars.push([x,n]);x+=n;on=!on}});return{bars,w:x+10}}
@@ -1301,17 +1369,95 @@ async function checkStatus(){if(!hist.length||!KFM.statuses)return;try{const r=a
  Object.keys(r).forEach(no=>{const v=r[no],prev=(OST[no]||{}).s||"Pending";OST[no]=v;if(v.s!==prev&&v.s!=="Pending"&&OSEEN[no]!==v.s){OSEEN[no]=v.s;banner((v.s==="Cancelled"?"❌ ":v.s==="Delivered"?"✅ ":"💳 ")+no+": "+sl(v.s)+(v.s==="Cancelled"&&v.n?" — "+v.n:""),v.s!=="Cancelled")}});
  store("kfm_ost",OST);store("kfm_ostseen",OSEEN);if(lastRcD&&OST[lastRcD.no]&&!$("v-done").hidden)renderRc(Object.assign({},lastRcD,{status:OST[lastRcD.no].s}))}catch(e){}}
 function viewRc(no){const h=hist.find(x=>x.no===no);if(!h||!h.rc)return;const d=Object.assign({},h.rc,{status:(OST[no]||{}).s});try{$("acc").close()}catch(e){}renderRc(d);lastNo=no;lastRc=rcPlain(d);$("thxp").textContent="";openDrawer("done")}
-function openAcc(){const d=$("acc"),b=$("accbody");
+function openAccOld(){const d=$("acc"),b=$("accbody");
  if(U){b.innerHTML=`<h2>${t("hi")} ${esc((U.name||"").split(" ")[0])}</h2><p class="mut" style="margin:0 0 10px">${esc(U.email||U.phone||"")}</p><h3 style="font-size:20px">${t("myo")}</h3>${ordHtml()}<div class="f" style="margin-top:14px"><button class="pill" id="so">${t("signout")}</button><button class="pill" data-close="acc">${t("close")}</button></div>`}
  else{b.innerHTML=`<h2>${t("signin")}</h2><p class="mut" style="margin:0 0 12px;font-size:15px">${t("accP")}</p><div id="gbtn" style="margin-bottom:10px"></div><div class="f"><input id="ln" placeholder="${t("fn")}" autocomplete="name"><input id="lp" type="tel" placeholder="${t("fp")}" autocomplete="tel"><textarea id="la" rows="2" placeholder="${t("fa")}"></textarea><p class="err" id="lerr"></p><button class="btn" id="lgo">${t("signin")}</button><button class="pill" data-close="acc">${t("close")}</button></div>${hist.length?`<h3 style="font-size:20px;margin-top:16px">${t("myo")}</h3>`+ordHtml():""}`;
   if(CONFIG.googleClientId&&window.google&&google.accounts)google.accounts.id.renderButton($("gbtn"),{theme:"outline",size:"large",text:"continue_with",width:300})}
  d.showModal()}
-function who(){$("accb").textContent=U?t("hi")+" "+(U.name||"").split(" ")[0]:t("signin");fill()}
+function who(){$("accb").textContent=U?t("hi")+" "+(U.name||"").split(" ")[0]:t("signin");fill();profUpd()}
 function signIn(){const n=$("ln").value.trim(),p=$("lp").value.trim();if(!n||!p){$("lerr").textContent=t("e_sign");return}
  U={name:n,phone:p,addr:$("la").value.trim()};store("kfm",U);save({type:"customer",time:new Date().toISOString(),name:U.name,email:"",phone:U.phone,address:U.addr});$("acc").close();who()}
 function gin(r){try{const b=r.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");const j=JSON.parse(decodeURIComponent(escape(atob(b))));
  U={name:j.name||j.email,email:j.email,phone:(U&&U.phone)||"",addr:(U&&U.addr)||""};store("kfm",U);save({type:"customer",time:new Date().toISOString(),name:U.name,email:U.email,phone:U.phone,address:U.addr});$("acc").close();who()}catch(e){toast(t("ge"))}}
 function reorder(no){const h=hist.find(x=>x.no===no);if(!h)return;for(const id in h.items)if(PM[id])cart[id]=Math.min(99,(cart[id]||0)+h.items[id]);store("kfm_cart",cart);$("acc").close();renderGrid();renderDeals();openDrawer("cart")}
+
+
+/* ===== Customer profile (top-left button) ===== */
+function pf(en,bn){return lang==="bn"?bn:en}
+const TIERS=[[0,"Bronze","ব্রোঞ্জ","🥉"],[2000,"Silver","সিলভার","🥈"],[8000,"Gold","গোল্ড","🥇"],[20000,"Platinum","প্লাটিনাম","💎"]];
+function spentTotal(){return hist.reduce((a,h)=>a+((OST[h.no]||{}).s==="Cancelled"?0:(+h.total||0)),0)}
+function tierOf(v){let i=0;TIERS.forEach((x,k)=>{if(v>=x[0])i=k});return i}
+function profUpd(){const b=$("profav");if(!b)return;b.textContent=U&&U.name&&U.name.trim()?U.name.trim().charAt(0).toUpperCase():"👤";$("prof").classList.toggle("in",!!U);$("prof").title=U?U.name:pf("Sign in","সাইন ইন")}
+let ptab="orders";
+function profHtml(){
+ const sp=spentTotal(),ti=tierOf(sp),nx=TIERS[ti+1],pct=nx?Math.max(4,Math.min(100,Math.round((sp-TIERS[ti][0])/(nx[0]-TIERS[ti][0])*100))):100;
+ const fav=Object.keys(W||{}).filter(k=>W[k]).length,nm=(U.name||"").trim(),ini=nm?nm.charAt(0).toUpperCase():"👤";
+ const tabs=[["orders",pf("Orders","অর্ডার")],["details",pf("My details","আমার তথ্য")],["more",pf("Settings","সেটিংস")]];
+ let body="";
+ if(ptab==="orders")body=ordHtmlPlus();
+ else if(ptab==="details")body=`<div class="f"><label class="pfl">${pf("Full name","পূর্ণ নাম")}</label><input id="pn" value="${esc(U.name||"")}" autocomplete="name"><label class="pfl">${pf("Phone","ফোন")}</label><input id="pp" type="tel" value="${esc(U.phone||"")}" autocomplete="tel"><label class="pfl">${pf("Email (optional)","ইমেইল (ঐচ্ছিক)")}</label><input id="pe" type="email" value="${esc(U.email||"")}" autocomplete="email"><label class="pfl">${pf("Delivery address","ডেলিভারি ঠিকানা")}</label><textarea id="pa" rows="3" autocomplete="street-address">${esc(U.addr||"")}</textarea>${abHtml()}<p class="err" id="perr"></p><button class="btn big" id="psave" type="button">${pf("Save changes","পরিবর্তন সেভ করুন")}</button></div>`;
+ else body=`<div class="f"><button class="pill pfrow" id="ptheme" type="button">🌗 ${pf("Switch light / dark mode","লাইট / ডার্ক মোড বদলান")}</button><a class="pill pfrow" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}">💬 ${pf("Chat with us on WhatsApp","হোয়াটসঅ্যাপে কথা বলুন")}</a>${(DIP||/iphone|ipad/i.test(navigator.userAgent))?`<button class="pill pfrow" id="pinst" type="button">📲 ${pf("Install the app","অ্যাপ ইনস্টল করুন")}</button>`:""}<button class="pill pfrow" id="pclr" type="button">🗑 ${pf("Clear order history on this device","এই ডিভাইস থেকে অর্ডার ইতিহাস মুছুন")}</button><button class="pill pfrow" id="so" type="button">⎋ ${t("signout")}</button></div>`;
+ return `<div class="pfh"><div class="pfav">${esc(ini)}</div><div style="min-width:0"><h2>${t("hi")} ${esc(nm.split(" ")[0]||"")} 👋</h2><div class="mut pfsub">${esc(U.email||U.phone||"")}</div><span class="pfmem">${TIERS[ti][3]} ${TIERS[ti][lang==="bn"?2:1]} ${pf("member","সদস্য")}</span></div><button class="pill" data-close="acc" type="button" aria-label="${t("close")}">✕</button></div>
+ <div class="pfst"><div><b>${hist.length}</b><span>${pf("Orders","অর্ডার")}</span></div><div><b>${money(sp)}</b><span>${pf("Total spent","মোট খরচ")}</span></div><div><b>${fav}</b><span>${pf("Saved items","সেভ করা")}</span></div></div>
+ <div class="pfprog"><div class="bar"><i style="width:${pct}%"></i></div><small class="mut">${nx?pf("Spend "+money(nx[0]-sp)+" more to reach "+nx[1]+" "+nx[3],money(nx[0]-sp)+" টাকা কিনলেই "+nx[2]+" "+nx[3]):pf("You are at our top level 🎉","আপনি সর্বোচ্চ স্তরে আছেন 🎉")}</small></div>
+ <div class="pft">${tabs.map(x=>`<button type="button" data-pt="${x[0]}" class="${ptab===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
+ <div class="pfbody">${body}</div>`}
+function renderProf(){$("accbody").innerHTML=profHtml()}
+function openAcc(){if(!U){ptab="orders";return openAccOld()}renderProf();const d=$("acc");if(!d.open)d.showModal()}
+$("prof").onclick=openAcc;profUpd();
+$("acc").addEventListener("click",e=>{const g=e.target.closest("[data-pt],#psave,#ptheme,#pclr");if(!g||!U)return;
+ if(g.dataset.pt){ptab=g.dataset.pt;renderProf();return}
+ if(g.id==="ptheme"){$("theme").click();return}
+ if(g.id==="pclr"){if(confirm(pf("Remove your saved order history from this device?","এই ডিভাইস থেকে অর্ডার ইতিহাস মুছবেন?"))){hist=[];store("kfm_orders",hist);renderProf()}return}
+ if(g.id==="psave"){const n=$("pn").value.trim(),p=$("pp").value.trim();if(!n||!p){$("perr").textContent=t("e_sign");return}
+  U=Object.assign({},U,{name:n,phone:p,email:$("pe").value.trim(),addr:$("pa").value.trim()});store("kfm",U);
+  save({type:"customer",time:new Date().toISOString(),name:U.name,email:U.email,phone:U.phone,address:U.addr});who();renderProf();toast(pf("Saved ✓","সেভ হয়েছে ✓"))}});
+
+/* ===== v5 features: tracking, address book, order again, quick list, install, WhatsApp ===== */
+function ordHtmlPlus(){if(!hist.length)return `<p class="mut">${t("noord")}</p>`;
+ const steps=[pf("Placed","অর্ডার হয়েছে"),pf("Payment OK","পেমেন্ট নিশ্চিত"),pf("Delivered","ডেলিভারি")];
+ return hist.map(h=>{const o=OST[h.no]||{},s=o.s||"Pending",idx=s==="Delivered"?2:s==="Paid"?1:0,bad=s==="Cancelled";
+  const ids=Object.keys(h.items||{}),names=ids.slice(0,3).map(id=>PM[id]?nm(PM[id]):"").filter(Boolean),cnt=ids.reduce((a,id)=>a+(+h.items[id]||0),0);
+  return `<div class="ordc"><div class="ordt"><div><b>${esc(h.no)}</b><br><small class="mut">${new Date(h.time).toLocaleDateString()} · ${cnt} ${pf("items","টি পণ্য")}</small></div><b class="ordp">${money(h.total)}</b></div>${names.length?`<small class="mut">${esc(names.join(", "))}${ids.length>3?" +"+(ids.length-3):""}</small>`:""}${bad?`<div class="trkx">❌ ${sl("Cancelled")}${o.n?" — "+esc(o.n):""}</div>`:`<div class="trk">${steps.map((x,i)=>`<div class="${i<=idx?"on":""}">${x}</div>`).join("")}</div>`}<div class="ordb">${h.rc?`<button class="pill" data-rc="${h.no}" type="button">🧾 ${pf("Receipt","রসিদ")}</button>`:""}<button class="add" data-re="${h.no}" type="button">${t("reorder")}</button></div></div>`}).join("")}
+function addrs(){try{return JSON.parse(localStorage.getItem("kfm_addrs"))||[]}catch(e){return[]}}
+function abHtml(){const a=addrs();return `<div class="abk"><b>${pf("Address book","ঠিকানার তালিকা")}</b>${a.length?a.map((x,i)=>`<div class="abr"><div><span class="abl">${esc(x.l)}</span> ${esc(x.t)}</div><div class="abb"><button type="button" class="pill" data-ause="${i}">${pf("Make default","ডিফল্ট করুন")}</button><button type="button" class="pill" data-adel="${i}" aria-label="Delete">🗑</button></div></div>`).join(""):`<p class="mut" style="margin:6px 0">${pf("No saved addresses yet.","এখনো কোনো ঠিকানা সেভ নেই।")}</p>`}<div class="abn"><select id="adl"><option>🏠 Home</option><option>🏢 Work</option><option>📍 Other</option></select><textarea id="adt" rows="2" placeholder="${pf("House, road, area…","বাসা, রাস্তা, এলাকা…")}"></textarea><button type="button" class="pill" id="adadd">＋ ${pf("Add this address","এই ঠিকানা যোগ করুন")}</button></div></div>`}
+function fillAddrSel(){const s=$("addrsel");if(!s)return;const a=addrs();s.hidden=!a.length;s.innerHTML=`<option value="">📍 ${pf("Choose a saved address","সেভ করা ঠিকানা বেছে নিন")}</option>`+a.map((x,i)=>`<option value="${i}">${esc(x.l)} — ${esc(x.t.slice(0,50))}</option>`).join("")}
+$("addrsel").onchange=e=>{const a=addrs()[+e.target.value];if(a)$("ca").value=a.t};
+function pStash(){if($("pn")&&$("pn").value.trim()&&$("pp")&&$("pp").value.trim()){U=Object.assign({},U,{name:$("pn").value.trim(),phone:$("pp").value.trim(),email:$("pe").value.trim(),addr:$("pa").value.trim()});store("kfm",U);who()}}
+$("acc").addEventListener("click",e=>{const g=e.target.closest("#adadd,[data-adel],[data-ause],#pinst");if(!g||!U)return;
+ if(g.id==="adadd"){const tx=$("adt").value.trim();if(!tx)return;const a=addrs();if(a.length>=6){toast(pf("Up to 6 addresses","সর্বোচ্চ ৬টি ঠিকানা"));return}a.push({l:$("adl").value,t:tx});store("kfm_addrs",a);pStash();renderProf();toast(pf("Address added ✓","ঠিকানা যোগ হয়েছে ✓"));return}
+ if(g.dataset.adel!==undefined){const a=addrs();a.splice(+g.dataset.adel,1);store("kfm_addrs",a);pStash();renderProf();return}
+ if(g.dataset.ause!==undefined){const x=addrs()[+g.dataset.ause];if(x){U=Object.assign({},U,{addr:x.t});store("kfm",U);save({type:"customer",time:new Date().toISOString(),name:U.name,email:U.email||"",phone:U.phone,address:U.addr});renderProf();toast(pf("Default address updated ✓","ডিফল্ট ঠিকানা বদলেছে ✓"))}return}
+ if(g.id==="pinst"){if(DIP){DIP.prompt();DIP=null}else toast(pf("iPhone: tap Share → Add to Home Screen","iPhone: Share চাপুন → Add to Home Screen"))}});
+let DIP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();DIP=e});
+/* order again strip */
+$("cats").insertAdjacentHTML("beforebegin",'<div id="again" class="again" hidden></div>');
+function renderAgain(){const el=$("again");if(!el)return;const c={};hist.forEach(h=>{for(const id in (h.items||{})){const b=id.split("|")[0];c[b]=(c[b]||0)+(+h.items[id]||1)}});
+ const ids=Object.keys(c).sort((a,b)=>c[b]-c[a]).map(b=>PM[b]&&PM[b].sizes?b+"|m":b).filter(id=>PM[id]&&PM[id].stock!==0).slice(0,8);
+ el.hidden=!ids.length;if(!ids.length)return;
+ el.innerHTML=`<h3>🔁 ${pf("Order again","আবার অর্ডার করুন")}</h3><div class="agr">${ids.map(id=>{const p=PM[id];return `<div class="agi">${pic(p.img,p.e,nm(p))}<div><b>${esc(nm(p))}</b><small>${money(p.p)} · ${unit(p)}</small></div>${act(id)}</div>`}).join("")}</div>`}
+/* quick list */
+document.body.insertAdjacentHTML("beforeend",'<dialog id="ql"><div id="qlb2"></div></dialog>');
+$("sort").insertAdjacentHTML("afterend",'<button class="pill" id="qlb" type="button"></button>');
+function qlOpen(){$("qlb").textContent="📝 "+pf("Quick list","দ্রুত তালিকা");$("qlb2").innerHTML=`<h2>📝 ${pf("Quick shopping list","দ্রুত কেনাকাটার তালিকা")}</h2><p class="mut" style="margin:0 0 10px;font-size:15px">${pf("Type or paste your list, one item per line. Add a number for the amount.","এক লাইনে একটি পণ্য লিখুন। পরিমাণের জন্য সংখ্যা দিন।")}</p><textarea id="qlt" rows="6" placeholder="${pf("tomato 2\nrice 1\nmilk x3\neggs","টমেটো 2\nচাল 1\nদুধ 3\nডিম")}"></textarea><div id="qlr" class="qlr"></div><div class="f" style="margin-top:10px"><button class="btn big" id="qlf" type="button">${pf("Find items","পণ্য খুঁজুন")}</button><button class="pill" data-close="ql" type="button">${t("close")}</button></div>`;$("ql").showModal()}
+let QL=[];
+function qlFind(){const bd="০১২৩৪৫৬৭৮৯";QL=[];const rows=[];
+ $("qlt").value.split(/\n|,|;/).map(x=>x.trim()).filter(Boolean).slice(0,40).forEach(ln=>{
+  const s=ln.replace(/[০-৯]/g,d=>bd.indexOf(d));const m=s.match(/\d+(?:\.\d+)?/);let qty=m?Math.max(1,Math.round(+m[0])):1;
+  const w=s.replace(/\d+(?:\.\d+)?/,"").replace(/\b(x|kg|kgs|pcs|pc|pack|packs|dozen|ltr|l|of)\b|[×*]|কেজি|টি|প্যাকেট|ডজন|লিটার/gi," ").replace(/\s+/g," ").trim();
+  if(!w){return}
+  const ms=PRODUCTS.filter(p=>p.stock!==0&&hit(p,w));
+  const lw=w.toLowerCase(),sc=p=>{const e=p.en.toLowerCase();return(p.id===lw||e===lw||e===lw+"s"||e===lw+"es"||p.bn===w?0:e.startsWith(lw)?1:e.split(/\s+/).includes(lw)?2:3)*1000+e.length},p=ms.slice().sort((a,b)=>sc(a)-sc(b))[0];
+  if(p){const id=p.sizes?p.id+"|m":p.id;QL.push({id,qty});rows.push(`<div class="qlrow ok">✓ <b>${qty} ×</b> ${esc(nm(PM[id]))} <span>${money(PM[id].p*qty)}</span></div>`)}
+  else rows.push(`<div class="qlrow no">✗ ${esc(ln)} — ${pf("not found","পাওয়া যায়নি")}</div>`)});
+ $("qlr").innerHTML=rows.join("")||`<p class="mut">${pf("Nothing to search for yet.","খোঁজার মতো কিছু লেখা হয়নি।")}</p>`;
+ const f=$("qlf");if(QL.length){f.textContent=pf("Add "+QL.length+" items to basket","বাস্কেটে "+QL.length+"টি যোগ করুন");f.dataset.go="1"}else{f.textContent=pf("Find items","পণ্য খুঁজুন");delete f.dataset.go}}
+$("qlb").onclick=qlOpen;$("qlb").textContent="📝 "+pf("Quick list","দ্রুত তালিকা");
+$("ql").addEventListener("click",e=>{if(e.target.id!=="qlf")return;if(e.target.dataset.go==="1"&&QL.length){QL.forEach(x=>{if(PM[x.id])cart[x.id]=Math.min(99,(cart[x.id]||0)+x.qty)});store("kfm_cart",cart);$("ql").close();renderGrid();renderDeals();openDrawer("cart");toast(pf("Added to basket ✓","বাস্কেটে যোগ হয়েছে ✓"))}else qlFind()});
+$("qlt")&&0;
+/* WhatsApp help button */
+document.body.insertAdjacentHTML("beforeend",'<a id="wafab" class="wafab" target="_blank" rel="noopener" aria-label="WhatsApp" href="#">💬</a>');
+$("wafab").onclick=e=>{e.currentTarget.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(pf("Hello Kangaroo Fresh Mart! I need help.","হ্যালো কাঙ্গারু ফ্রেশ মার্ট! আমার একটু সাহায্য দরকার।"))};
 
 function applyLang(){document.documentElement.lang=ui;document.documentElement.dir=(ui==="ar"||ui==="ur")?"rtl":"ltr";
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
