@@ -90,6 +90,55 @@ dialog::backdrop{background:rgba(8,30,18,.5);backdrop-filter:blur(5px)}
 .rslot{width:100%;height:18px;border-radius:12px;background:linear-gradient(#f2f4fa,#c9d0e2);box-shadow:0 4px 10px rgba(0,0,0,.4);margin-bottom:-14px;position:relative;z-index:2}
 .racts{display:flex;gap:8px;margin-top:14px}.racts .rb{padding:12px 4px;font-size:14px}.rb{flex:1;padding:13px;border-radius:999px;border:0;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;background:#16264d;color:#fff}.rb.w{background:#fff;color:#111}
 </style>
+
+<style id="kfm-advanced">
+:root{--g:#12663a;--o:#f3811b;--bg:#f4f7ef;--line:#e3e9dc;--ink:#163323;--mut:#718074;--sh:0 12px 32px rgba(23,65,39,.075)}
+body{background:linear-gradient(145deg,#f8f8f1 0%,#f0f6e9 55%,#fff8ec 100%);color:var(--ink)}
+header{padding:15px clamp(14px,3vw,30px);min-height:76px;background:linear-gradient(120deg,#0c4d2c,#167343 65%,#24864d);box-shadow:0 12px 30px rgba(12,77,44,.18)}
+header h1{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:clamp(16px,2vw,21px);letter-spacing:-.04em}
+header .badge{background:#ffffff18;border:1px solid #ffffff30}
+nav{padding:12px clamp(12px,3vw,30px);gap:9px;background:#ffffffd9;backdrop-filter:blur(18px);border-color:#e5eadf;top:76px}
+nav button{border-radius:14px;padding:10px 16px;font-size:14px;font-weight:650;color:#526657}
+nav button.on{background:linear-gradient(135deg,#fca33c,#ef7418);box-shadow:0 8px 20px #ef74182b}
+main{max-width:1440px;padding:clamp(14px,2.5vw,30px)}
+.card{border:1px solid #e7ecdf;border-radius:24px;padding:clamp(16px,2vw,24px);box-shadow:var(--sh);background:#ffffffed}
+h2{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.035em;color:#153e27}
+.stats{gap:14px}.stats div{border:1px solid #e7ecdf;border-radius:20px;padding:18px;background:linear-gradient(145deg,#fff,#f6faef);box-shadow:0 8px 22px #1741260a}
+.stats b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:clamp(23px,3vw,32px);letter-spacing:-.05em;color:#12663a}
+.btn{border-radius:13px;padding:11px 17px;background:linear-gradient(135deg,#fb9a31,#ef7418);box-shadow:0 7px 16px #ef741826}
+.btn.alt{background:#fff;color:#235238;border:1px solid #dfe8d8;box-shadow:none}
+.btn:focus-visible,nav button:focus-visible{outline:3px solid #f8b35c;outline-offset:2px}
+input,select,textarea{border:1px solid #dfe7d8;border-radius:13px;padding:11px 12px;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:#f18a27;box-shadow:0 0 0 4px #f18a271c}
+label{font-weight:700;letter-spacing:.01em;color:#617466}
+table{border-spacing:0;border-collapse:separate;min-width:680px}
+thead th{background:#f0f6e8;color:#55705b;padding:12px 10px;font-size:11px;letter-spacing:.09em}
+thead th:first-child{border-radius:12px 0 0 12px}thead th:last-child{border-radius:0 12px 12px 0}
+th,td{border-bottom:1px solid #edf0e8;padding:10px}
+tbody tr:hover{background:#f8fbf3}
+.pills{gap:8px}.pill{border-radius:14px;padding:10px 16px;border-color:#e5eadd;color:#536956}.pill.on{background:#176b3d;border-color:#176b3d}
+.mnav{background:linear-gradient(100deg,#f5f9ed,#fff9ef);border-radius:18px;margin:10px}
+.mnav button{border-radius:12px;color:#176b3d}.mnav button:hover:not(:disabled){background:#e8f2df}
+#login{margin:clamp(28px,9vh,100px) auto;background:linear-gradient(150deg,#fff,#f6faef);border:1px solid #e6ecdf}
+#login h2{font-size:25px}
+#toast{border-radius:16px;background:#174f31;box-shadow:0 16px 40px #123b2866}
+dialog{border-radius:26px}
+.dlg{padding:clamp(16px,3vw,28px)}
+details summary{cursor:pointer;color:#235238;padding:6px}
+@media(max-width:700px){
+ header{gap:8px;padding:12px;top:0}
+ header h1{flex-basis:100%;font-size:17px}
+ header a{font-size:13px}
+ nav{top:108px;padding:9px}
+ nav button{padding:9px 12px;font-size:13px}
+ main{padding:12px}
+ .card{border-radius:19px;margin-bottom:12px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats div{padding:13px}
+ .tw{margin:0 -4px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 <style id="kfm-v3">
 /* ===== KFM v3 · Admin "Control Room" theme (added last). Remove this <style> block to go back to the old look. ===== */
 :root{--g:#0b6b3a;--o:#ff7a1a;--bg:#f2f7f3;--line:#e0eae2;--ink:#0f2418;--mut:#62776a;--sh:0 1px 2px rgba(15,36,24,.04),0 12px 30px -16px rgba(11,107,58,.22)}
@@ -171,6 +220,25 @@ a.btn{text-decoration:none;display:inline-block;color:#fff}a.btn.alt{color:#1d4a
 .dbar i{display:block;height:100%;background:linear-gradient(90deg,#ffc233,#ff7a1a);border-radius:9px}
 button:disabled{opacity:.5;cursor:default}
 #bct{width:100%;margin-top:6px}
+</style>
+
+<style id="kfm-enterprise-modules">
+.module-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.module-head p{margin:4px 0 0}.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+.metric{background:linear-gradient(145deg,#fff,#f3f9ef);border:1px solid #e4eddf;border-radius:18px;padding:15px}
+.metric b{display:block;font-size:25px;color:#0b6b3a;letter-spacing:-.04em}
+.metric span{font-size:12px;color:#687c6c;font-weight:700}
+.module-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.module-form label{margin-top:0}.module-form button{min-height:43px}
+.module-table{overflow:auto}.module-table table{min-width:720px}
+.tag{display:inline-block;border-radius:99px;padding:4px 9px;background:#edf6e9;color:#17683d;font-size:12px;font-weight:800}
+.tag.warn{background:#fff2dc;color:#9a5700}.tag.bad{background:#ffeded;color:#b42318}
+.module-actions{display:flex;gap:6px;flex-wrap:wrap}.module-actions button{white-space:nowrap}
+.module-empty{padding:24px;text-align:center;color:#718074}
+.module-note{padding:11px 13px;background:#f5f9ef;border:1px solid #e3edda;border-radius:13px;color:#4d6653;font-size:13px}
+.module-bar{height:9px;background:#eaf1e7;border-radius:99px;overflow:hidden}.module-bar i{display:block;height:100%;background:linear-gradient(90deg,#f7a13b,#0b8b4c);border-radius:99px}
+@media(max-width:700px){.module-form{grid-template-columns:1fr 1fr}.module-form .wide{grid-column:1/-1}}
+@media(max-width:420px){.module-form{grid-template-columns:1fr}}
 </style>
 </head><body>
 
@@ -635,7 +703,7 @@ const KFM_PRODUCTS=[
 </script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TABS=[["dash","📊 Dashboard"],["orders","📦 Orders"],["customers","👥 Customers"],["tools","🧰 Tools"],["products","🛒 Products & photos"],["offers","🏷 Offers & coupons"],["settings","⚙ Store settings"],["reviews","⭐ Reviews"]];
+const TABS=[["dash","📊 Dashboard"],["orders","📦 Orders"],["customers","👥 Customers"],["inventory","📦 Inventory"],["suppliers","🚚 Suppliers"],["purchases","🧾 Purchases"],["expenses","💸 Expenses"],["staff","🧑‍💼 Staff"],["analytics","📈 Analytics"],["tools","🧰 Tools"],["products","🛒 Products"],["offers","🏷 Offers"],["settings","⚙ Settings"],["reviews","⭐ Reviews"],["backup","🛡 Backup & activity"]];
 let S={},tab="orders",shown=60,q="",cat="all",ORD=[],PEND=[],tm,photoFor=null;
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
 let om=(()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()})(),of="all";
@@ -658,7 +726,7 @@ async function boot(){
   $("tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}${t[0]==="orders"?'<span class="nb" id="nb" hidden></span>':""}</button>`).join("");
   go("dash");initAlerts();pollOrders();setInterval(pollOrders,15000);
 }
-function go(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({dash:vDash,tools:vTools,orders:vOrders,customers:vCustomers,products:vProducts,offers:vOffers,settings:vSettings,reviews:vReviews})[t]()}
+function go(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({dash:vDash,tools:vTools,orders:vOrders,customers:vCustomers,inventory:vInventory,suppliers:vSuppliers,purchases:vPurchases,expenses:vExpenses,staff:vStaff,analytics:vAnalytics,products:vProducts,offers:vOffers,settings:vSettings,reviews:vReviews,backup:vBackup})[t]()}
 $("tabs").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
 function commit(){$("st").textContent="Saving…";clearTimeout(tm);tm=setTimeout(async()=>{try{await KFM.saveStore(S);$("st").textContent=KFM.mode==="cloud"?"Published ✓ live for everyone":"Saved (this browser only)"}catch(e){$("st").textContent="Save failed: "+e.message}},500)}
 
@@ -1029,4 +1097,97 @@ M.addEventListener("click",async e=>{const d=e.target.dataset;
  else if(d.rok){const r=PEND.find(x=>x.id===d.rok);S.reviews.push({n:r.name||r.n,r:r.rating||r.r||5,en:r.comment||r.en||"",bn:r.comment||r.en||""});await KFM.delPending(d.rok);commit();vReviews()}
  else if(d.rno){await KFM.delPending(d.rno);vReviews()}
  else if(d.rrm){S.reviews.splice(+d.rrm,1);commit();drawRev()}});
-</script></body></html>
+</script>
+<script id="kfm-enterprise-module-js">
+/* Kangaroo Fresh Mart · business management modules
+   All records are saved through the existing KFM store adapter. */
+const KFMX={
+  arr(k){if(!Array.isArray(S[k]))S[k]=[];return S[k]},
+  log(action,detail){this.arr("activity").unshift({id:"ACT-"+Date.now(),at:Date.now(),action,detail});S.activity=S.activity.slice(0,500);commit()},
+  csv(name,rows){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv=rows.map(r=>r.map(q).join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},
+  products(){return [...KFM_PRODUCTS,...Object.values(S.custom||{})].map(p=>({...p,...(S.products?.[p.id]||{})}))},
+  stock(p){return +(S.inventory?.[p.id]?.stock ?? p.stock ?? 0)},
+  setStock(id,n){S.inventory=S.inventory||{};S.inventory[id]=S.inventory[id]||{};S.inventory[id].stock=Math.max(0,+n||0);S.inventory[id].updated=Date.now()},
+  money(n){return money(n)}
+};
+function moduleHead(title,sub,actions=""){return `<div class="module-head"><div><h2>${title}</h2><p class="mut">${sub}</p></div><div class="module-actions">${actions}</div></div>`}
+function moduleStats(items){return `<div class="module-grid">${items.map(x=>`<div class="metric"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("")}</div>`}
+function moduleTable(head,rows,empty="No records yet."){return `<div class="module-table"><table><thead><tr>${head.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows||""}</tbody></table></div>${rows?"":`<div class="module-empty">${empty}</div>`}`}
+function safeDate(v){return v?new Date(v).toLocaleDateString():"—"}
+function vInventory(){
+ const ps=KFMX.products(),low=ps.filter(p=>KFMX.stock(p)<=(+(S.inventory?.[p.id]?.min||5)));
+ $("main").innerHTML=moduleHead("📦 Inventory control","Track stock on hand, low-stock alerts and stock adjustments.",'<button class="btn alt sm" id="inv-export">Export CSV</button>')+
+ moduleStats([["Products tracked",ps.length],["Low-stock products",low.length],["Total units",ps.reduce((a,p)=>a+KFMX.stock(p),0)],["Stock value (selling price estimate)",money(ps.reduce((a,p)=>a+KFMX.stock(p)*(+p.p||0),0))]])+
+ `<div class="card"><div class="grid2"><div><label>Search product</label><input id="inv-q" placeholder="Name or product ID"></div><div><label>Stock status</label><select id="inv-filter"><option value="all">All products</option><option value="low">Low stock</option><option value="out">Out of stock</option><option value="ok">In stock</option></select></div></div><div id="inv-table" style="margin-top:12px"></div></div>
+ <div class="card"><h2>Stock adjustment</h2><p class="mut">Use this for opening stock, damaged goods or a manual correction. Purchases also add stock automatically.</p><div class="module-form"><div><label>Product</label><select id="inv-product">${ps.map(p=>`<option value="${esc(p.id)}">${esc(p.en||p.id)}</option>`).join("")}</select></div><div><label>New stock quantity</label><input id="inv-qty" type="number" min="0" step="0.01" placeholder="e.g. 25"></div><div><label>Low-stock alert level</label><input id="inv-min" type="number" min="0" value="5"></div><button class="btn" id="inv-save">Save stock</button></div></div>`;
+ const draw=()=>{const q=($("inv-q").value||"").toLowerCase(),f=$("inv-filter").value;const list=ps.filter(p=>(p.en+" "+p.bn+" "+p.id).toLowerCase().includes(q)).filter(p=>f==="all"||(f==="low"&&KFMX.stock(p)<=(+(S.inventory?.[p.id]?.min||5)))||(f==="out"&&KFMX.stock(p)<=0)||(f==="ok"&&KFMX.stock(p)>(+(S.inventory?.[p.id]?.min||5))));$("inv-table").innerHTML=moduleTable(["Product","Category","On hand","Alert at","Selling price","Status"],list.map(p=>{const n=KFMX.stock(p),min=+(S.inventory?.[p.id]?.min||5);return `<tr><td><b>${esc(p.en||p.id)}</b><br><small>${esc(p.id)}</small></td><td>${esc(p.cat||"—")}</td><td><b>${n}</b> ${esc(p.u||"")}</td><td>${min}</td><td>${money(p.p)}</td><td><span class="tag ${n<=0?"bad":n<=min?"warn":""}">${n<=0?"Out of stock":n<=min?"Low stock":"Healthy"}</span></td></tr>`}).join(""))};
+ $("inv-q").oninput=draw;$("inv-filter").onchange=draw;draw();
+ $("inv-product").onchange=()=>{$("inv-qty").value=KFMX.stock(ps.find(p=>p.id===$("inv-product").value)||{});$("inv-min").value=S.inventory?.[$("inv-product").value]?.min||5};
+ $("inv-save").onclick=()=>{const id=$("inv-product").value;KFMX.setStock(id,$("inv-qty").value);S.inventory[id].min=+$("inv-min").value||0;KFMX.log("Stock adjusted",id+" → "+$("inv-qty").value);vInventory()};
+ $("inv-export").onclick=()=>KFMX.csv("kfm-inventory.csv",[["Product ID","Product","Category","Stock","Alert level","Selling price"],...ps.map(p=>[p.id,p.en,p.cat,KFMX.stock(p),S.inventory?.[p.id]?.min||5,p.p])]);
+}
+function vSuppliers(){
+ const a=KFMX.arr("suppliers");
+ $("main").innerHTML=moduleHead("🚚 Supplier directory","Manage supplier contacts, terms and purchase relationships.",'<button class="btn alt sm" id="sup-export">Export CSV</button>')+
+ moduleStats([["Suppliers",a.length],["Active suppliers",a.filter(x=>x.status!=="Inactive").length],["Total purchases",money(KFMX.arr("purchases").reduce((n,x)=>n+(+x.total||0),0))]])+
+ `<div class="card"><h2>Add supplier</h2><div class="module-form"><div><label>Supplier / company</label><input id="sup-name" placeholder="Company name"></div><div><label>Contact person</label><input id="sup-contact" placeholder="Contact name"></div><div><label>Phone</label><input id="sup-phone" placeholder="01XXXXXXXXX"></div><div><label>Email</label><input id="sup-email" type="email" placeholder="Email"></div><div><label>Address</label><input id="sup-address" placeholder="Address"></div><div><label>Payment terms</label><select id="sup-terms"><option>Cash</option><option>7 days</option><option>15 days</option><option>30 days</option></select></div><button class="btn" id="sup-add">Add supplier</button></div></div>
+ <div class="card"><h2>Supplier list</h2><div id="sup-table"></div></div>`;
+ $("sup-add").onclick=()=>{const name=$("sup-name").value.trim();if(!name)return toast("Enter supplier name");a.unshift({id:"SUP-"+Date.now(),name,contact:$("sup-contact").value,phone:$("sup-phone").value,email:$("sup-email").value,address:$("sup-address").value,terms:$("sup-terms").value,status:"Active",created:Date.now()});KFMX.log("Supplier added",name);vSuppliers()};
+ $("sup-table").innerHTML=moduleTable(["Supplier","Contact","Phone","Terms","Purchases","Status","Action"],a.map(x=>`<tr><td><b>${esc(x.name)}</b><br><small>${esc(x.address||"")}</small></td><td>${esc(x.contact||"—")}</td><td>${esc(x.phone||"—")}</td><td>${esc(x.terms||"Cash")}</td><td>${money(KFMX.arr("purchases").filter(p=>p.supplierId===x.id).reduce((n,p)=>n+(+p.total||0),0))}</td><td><span class="tag">${esc(x.status||"Active")}</span></td><td><button class="btn alt sm" data-sup-toggle="${x.id}">${x.status==="Inactive"?"Activate":"Deactivate"}</button></td></tr>`).join(""));
+ $("sup-export").onclick=()=>KFMX.csv("kfm-suppliers.csv",[["Name","Contact","Phone","Email","Address","Terms","Status"],...a.map(x=>[x.name,x.contact,x.phone,x.email,x.address,x.terms,x.status])]);
+}
+function vPurchases(){
+ const a=KFMX.arr("purchases"),sup=KFMX.arr("suppliers"),ps=KFMXXproductsSafe();
+ function render(){ $("main").innerHTML=moduleHead("🧾 Purchase management","Record supplier purchases and automatically increase inventory.",'<button class="btn alt sm" id="pur-export">Export CSV</button>')+
+ moduleStats([["Purchase records",a.length],["Total purchase value",money(a.reduce((n,x)=>n+(+x.total||0),0))],["This month",money(a.filter(x=>new Date(x.date).getMonth()===new Date().getMonth()&&new Date(x.date).getFullYear()===new Date().getFullYear()).reduce((n,x)=>n+(+x.total||0),0))]])+
+ `<div class="card"><h2>Record a purchase</h2><div class="module-form"><div><label>Supplier</label><select id="pur-sup"><option value="">Select supplier</option>${sup.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div><div><label>Product</label><select id="pur-prod">${ps.map(x=>`<option value="${x.id}">${esc(x.en||x.id)}</option>`).join("")}</select></div><div><label>Quantity received</label><input id="pur-qty" type="number" min=".01" step=".01" value="1"></div><div><label>Unit cost (৳)</label><input id="pur-cost" type="number" min="0" step=".01" placeholder="Purchase cost"></div><div><label>Invoice / reference</label><input id="pur-ref" placeholder="Invoice number"></div><div><label>Date</label><input id="pur-date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><button class="btn" id="pur-add">Save purchase + update stock</button></div></div><div class="card"><h2>Purchase history</h2><div id="pur-table"></div></div>`}
+ render();
+ $("pur-add").onclick=()=>{const product=ps.find(x=>x.id===$("pur-prod").value),qty=+$("pur-qty").value,cost=+$("pur-cost").value;if(!product||qty<=0||cost<0)return toast("Check product, quantity and cost");const supplier=sup.find(x=>x.id===$("pur-sup").value);const rec={id:"PUR-"+Date.now(),supplierId:supplier?.id||"",supplier:supplier?.name||"Unassigned",productId:product.id,product:product.en||product.id,qty,cost,total:qty*cost,ref:$("pur-ref").value,date:$("pur-date").value,created:Date.now()};a.unshift(rec);KFMX.setStock(product.id,KFMX.stock(product)+qty);KFMX.log("Purchase recorded",`${rec.product} × ${qty} from ${rec.supplier}`);render();$("pur-table").innerHTML=history()};
+ function history(){return moduleTable(["Date","Invoice","Supplier","Product","Qty","Unit cost","Total"],a.map(x=>`<tr><td>${safeDate(x.date)}</td><td>${esc(x.ref||x.id)}</td><td>${esc(x.supplier)}</td><td>${esc(x.product)}</td><td>${x.qty}</td><td>${money(x.cost)}</td><td><b>${money(x.total)}</b></td></tr>`).join(""))}
+ $("pur-table").innerHTML=history();$("pur-export").onclick=()=>KFMX.csv("kfm-purchases.csv",[["Date","Invoice","Supplier","Product","Qty","Unit cost","Total"],...a.map(x=>[x.date,x.ref,x.supplier,x.product,x.qty,x.cost,x.total])]);
+}
+function KFMXproductsSafe(){return KFMX.products()}
+function vExpenses(){
+ const a=KFMX.arr("expenses");
+ $("main").innerHTML=moduleHead("💸 Expenses & operating costs","Track rent, delivery, utilities, wages, marketing and other costs.",'<button class="btn alt sm" id="exp-export">Export CSV</button>')+
+ moduleStats([["Expense entries",a.length],["All-time expenses",money(a.reduce((n,x)=>n+(+x.amount||0),0))],["This month",money(a.filter(x=>new Date(x.date).getMonth()===new Date().getMonth()&&new Date(x.date).getFullYear()===new Date().getFullYear()).reduce((n,x)=>n+(+x.amount||0),0))]])+
+ `<div class="card"><h2>Add expense</h2><div class="module-form"><div><label>Expense title</label><input id="exp-title" placeholder="e.g. Delivery fuel"></div><div><label>Category</label><select id="exp-cat"><option>Rent</option><option>Utilities</option><option>Delivery</option><option>Salary</option><option>Marketing</option><option>Packaging</option><option>Maintenance</option><option>Other</option></select></div><div><label>Amount (৳)</label><input id="exp-amount" type="number" min=".01" step=".01"></div><div><label>Date</label><input id="exp-date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div><label>Paid by</label><select id="exp-method"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option><option>Other</option></select></div><div><label>Note / reference</label><input id="exp-note" placeholder="Optional"></div><button class="btn" id="exp-add">Save expense</button></div></div><div class="card"><h2>Expense register</h2><div id="exp-table"></div></div>`;
+ const draw=()=>{$("exp-table").innerHTML=moduleTable(["Date","Expense","Category","Payment","Note","Amount","Action"],a.map((x,i)=>`<tr><td>${safeDate(x.date)}</td><td>${esc(x.title)}</td><td>${esc(x.cat)}</td><td>${esc(x.method)}</td><td>${esc(x.note||"")}</td><td><b>${money(x.amount)}</b></td><td><button class="btn alt sm" data-exp-del="${i}">Delete</button></td></tr>`).join(""))};
+ $("exp-add").onclick=()=>{const title=$("exp-title").value.trim(),amount=+$("exp-amount").value;if(!title||amount<=0)return toast("Enter expense title and valid amount");a.unshift({id:"EXP-"+Date.now(),title,cat:$("exp-cat").value,amount,date:$("exp-date").value,method:$("exp-method").value,note:$("exp-note").value,created:Date.now()});KFMX.log("Expense added",title+" · "+money(amount));vExpenses()};
+ draw();$("exp-export").onclick=()=>KFMX.csv("kfm-expenses.csv",[["Date","Title","Category","Amount","Method","Note"],...a.map(x=>[x.date,x.title,x.cat,x.amount,x.method,x.note])]);
+}
+function vStaff(){
+ const a=KFMX.arr("staff");
+ $("main").innerHTML=moduleHead("🧑‍💼 Staff & team","Keep a simple staff directory, roles, contact details and work status.")+
+ moduleStats([["Team members",a.length],["Active",a.filter(x=>x.status==="Active").length],["Monthly salary total",money(a.filter(x=>x.status==="Active").reduce((n,x)=>n+(+x.salary||0),0))]])+
+ `<div class="card"><h2>Add team member</h2><div class="module-form"><div><label>Full name</label><input id="stf-name" placeholder="Name"></div><div><label>Role</label><input id="stf-role" placeholder="Cashier, manager, delivery"></div><div><label>Phone</label><input id="stf-phone" placeholder="Phone"></div><div><label>Monthly salary (৳)</label><input id="stf-salary" type="number" min="0"></div><div><label>Start date</label><input id="stf-date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><button class="btn" id="stf-add">Add staff</button></div></div><div class="card"><h2>Team directory</h2><div id="staff-table"></div></div>`;
+ $("stf-add").onclick=()=>{const name=$("stf-name").value.trim();if(!name)return toast("Enter a staff name");a.unshift({id:"EMP-"+Date.now(),name,role:$("stf-role").value,phone:$("stf-phone").value,salary:+$("stf-salary").value||0,start:$("stf-date").value,status:"Active"});KFMX.log("Staff added",name);vStaff()};
+ $("staff-table").innerHTML=moduleTable(["Name","Role","Phone","Start date","Salary / month","Status","Action"],a.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.role||"—")}</td><td>${esc(x.phone||"—")}</td><td>${safeDate(x.start)}</td><td>${money(x.salary)}</td><td><span class="tag">${esc(x.status)}</span></td><td><button class="btn alt sm" data-stf-toggle="${x.id}">${x.status==="Active"?"Deactivate":"Activate"}</button></td></tr>`).join(""));
+}
+function vAnalytics(){
+ const all=ORD.filter(o=>o.status!=="Cancelled"),paid=all.filter(isPaid),total=x=>x.reduce((n,o)=>n+(+o.total||0),0),months={};
+ all.forEach(o=>{const d=new Date(o.created||Date.now()),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");months[k]=months[k]||{orders:0,sales:0,paid:0};months[k].orders++;months[k].sales+=+o.total||0;if(isPaid(o))months[k].paid+=+o.total||0});
+ const rows=Object.keys(months).sort().reverse().map(k=>`<tr><td>${k}</td><td>${months[k].orders}</td><td>${money(months[k].sales)}</td><td>${money(months[k].paid)}</td><td>${money(months[k].sales/months[k].orders)}</td></tr>`).join("");
+ const cats={};all.forEach(o=>(o.items||[]).forEach(i=>{const k=i.name||i.en||i.id||"Product";cats[k]=(cats[k]||0)+(+i.qty||+i.q||1)}));
+ const top=Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ $("main").innerHTML=moduleHead("📈 Sales & business analytics","Understand sales, payment collection, customer value and operating costs.",'<button class="btn alt sm" id="an-export">Export report</button>')+
+ moduleStats([["Gross order value",money(total(all))],["Paid / confirmed",money(total(paid))],["Unpaid / pending",money(total(all)-total(paid))],["Average order",money(all.length?total(all)/all.length:0)],["Completed orders",all.filter(o=>o.status==="Delivered").length],["Recorded expenses",money(KFMX.arr("expenses").reduce((n,x)=>n+(+x.amount||0),0))]])+
+ `<div class="card"><h2>Monthly sales performance</h2>${moduleTable(["Month","Orders","Gross sales","Paid sales","Average order"],rows)}</div><div class="card"><h2>Top products by quantity</h2>${moduleTable(["Product","Quantity ordered"],top.map(x=>`<tr><td>${esc(x[0])}</td><td><b>${x[1]}</b></td></tr>`).join(""))}</div><div class="card"><h2>Sales status mix</h2>${moduleTable(["Status","Orders","Order value"],["Pending","Paid","Delivered","Cancelled"].map(st=>{const z=ORD.filter(o=>o.status===st);return `<tr><td>${st}</td><td>${z.length}</td><td>${money(total(z))}</td></tr>`}).join(""))}</div><div class="module-note">Analytics are calculated from the orders currently returned by your store database. Cancelled orders are excluded from gross sales totals above.</div>`;
+ $("an-export").onclick=()=>KFMX.csv("kfm-sales-analytics.csv",[["Month","Orders","Gross sales","Paid sales","Average order"],...Object.keys(months).sort().map(k=>[k,months[k].orders,months[k].sales,months[k].paid,months[k].sales/months[k].orders])]);
+}
+function vBackup(){
+ const logs=KFMX.arr("activity");
+ $("main").innerHTML=moduleHead("🛡 Backup, restore & activity","Protect your store records and review important admin changes.")+
+ `<div class="card"><h2>Data backup</h2><p class="mut">Download a full JSON backup before major edits. Restore replaces the current store data, so use it carefully.</p><div class="module-actions"><button class="btn" id="ent-backup">Download full backup</button><button class="btn alt" id="ent-restore">Restore backup</button><input id="ent-file" type="file" accept="application/json" hidden></div><p class="module-note" style="margin-top:12px">Cloud mode writes to your configured Firebase database. Keep Firebase security rules restricted to authorized administrators; hiding this page is not access control.</p></div><div class="card"><h2>Recent admin activity</h2><div id="activity-table"></div></div>`;
+ $("ent-backup").onclick=()=>{const data={app:"Kangaroo Fresh Mart",version:2,created:new Date().toISOString(),store:S};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="kangaroo-fresh-mart-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();KFMX.log("Backup downloaded","Full store backup")};
+ $("ent-restore").onclick=()=>$("ent-file").click();
+ $("ent-file").onchange=e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result),next=d.store||d;if(!next||typeof next!=="object"||Array.isArray(next))throw Error("Invalid backup file");if(!confirm("Replace all current store data with this backup? Download a backup first."))return;S=next;await KFM.saveStore(S);toast("Backup restored");KFMX.log("Backup restored",f.name);vBackup()}catch(err){toast("Restore failed: "+err.message)}};r.readAsText(f)};
+ $("activity-table").innerHTML=moduleTable(["Time","Action","Details"],logs.slice(0,100).map(x=>`<tr><td>${new Date(x.at).toLocaleString()}</td><td><b>${esc(x.action)}</b></td><td>${esc(x.detail)}</td></tr>`).join(""));
+}
+$("main").addEventListener("click",e=>{
+ const t=e.target.closest("[data-sup-toggle]");if(t){const x=KFMX.arr("suppliers").find(x=>x.id===t.dataset.supToggle);if(x){x.status=x.status==="Inactive"?"Active":"Inactive";KFMX.log("Supplier status changed",x.name+" · "+x.status);vSuppliers()}}
+ const st=e.target.closest("[data-stf-toggle]");if(st){const x=KFMX.arr("staff").find(x=>x.id===st.dataset.stfToggle);if(x){x.status=x.status==="Active"?"Inactive":"Active";KFMX.log("Staff status changed",x.name+" · "+x.status);vStaff()}}
+ const ex=e.target.closest("[data-exp-del]");if(ex&&confirm("Delete this expense record?")){KFMX.arr("expenses").splice(+ex.dataset.expDel,1);KFMX.log("Expense deleted","Expense row "+ex.dataset.expDel);vExpenses()}
+});
+</script>
+</body></html>
