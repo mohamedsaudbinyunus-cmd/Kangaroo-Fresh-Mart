@@ -65,6 +65,34 @@ dialog::backdrop{background:rgba(8,30,18,.5);backdrop-filter:blur(5px)}
 .mnav button{border:0;background:none;font-size:30px;line-height:1;padding:10px 18px;cursor:pointer;color:var(--ink)}.mnav button:disabled{color:#bbb;cursor:default}.mnav b{font-size:19px}
 .nb{background:#e53935;color:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:1px 7px;margin-left:6px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:50;background:#d63a33;color:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700;cursor:pointer;max-width:92vw}
+
+/* ===== Transactions feed ===== */
+.fw{max-width:640px;margin:auto}
+.fhero{position:relative;overflow:hidden;border-radius:26px;padding:26px 24px;color:#fff;background:linear-gradient(135deg,#04472a,#0b6b3a 55%,#12a05a);box-shadow:0 20px 40px -22px rgba(11,107,58,.9);margin-bottom:12px}
+.fhero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,51,.55),transparent 65%);animation:ffl 7s ease-in-out infinite}
+@keyframes ffl{50%{transform:translate(-20px,24px) scale(1.15)}}
+.fhero span{opacity:.85;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.fhero b{display:block;font-size:clamp(38px,9vw,56px);line-height:1.1;margin:6px 0 4px;letter-spacing:-.03em}
+.fhero small{opacity:.85}
+.ftick{overflow:hidden;border-radius:99px;background:#fff6dc;border:1px solid #f1deaa;margin-bottom:12px}
+.ftick>div{display:flex;width:max-content;animation:ftk 40s linear infinite}.ftick:hover>div{animation-play-state:paused}
+.ftick i{font-style:normal;white-space:nowrap;padding:9px 22px;font-weight:700;font-size:14px;color:#6b4a00}.ftick i b{color:#0b6b3a}
+@keyframes ftk{to{transform:translateX(-50%)}}
+.fday{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 4px 6px;font-weight:800;color:var(--mut);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.ftx{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;margin-bottom:8px;padding:12px 14px;cursor:pointer;animation:fin .45s both;transition:transform .2s,box-shadow .2s,opacity .35s,max-height .4s}
+.ftx:hover{transform:translateX(4px);box-shadow:0 10px 24px -16px rgba(11,107,58,.6)}
+@keyframes fin{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.ftx.gone{opacity:0;transform:translateX(80px);pointer-events:none}
+.fr{display:flex;align-items:center;gap:12px}
+.fav2{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.fm{flex:1;min-width:0}.fm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fm small{color:var(--mut)}
+.fa{text-align:right}.fa b{font-size:18px;color:#0b6b3a}.fa .stc{display:inline-block;margin-top:2px}
+.ftx.c .fa b{color:#c62828;text-decoration:line-through}.ftx.p .fa b{color:#b87400}
+.fx{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--mut)}.ftx.open .fx{display:block;animation:fin .3s both}
+.fx .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.fempty{text-align:center;color:var(--mut);padding:50px 10px}
+.fa .stc{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:800;background:#f3e2b3;color:#7a5a00}.fa .stc.st-Paid{background:#cfe8ff;color:#0b4a8a}.fa .stc.st-Delivered{background:#cdeccf;color:#17632a}.fa .stc.st-Cancelled{background:#fbd0cc;color:#a1180f}
+@media(prefers-reduced-motion:reduce){.ftx,.ftick>div,.fhero::after{animation:none}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style id="rcss">
@@ -330,6 +358,7 @@ const K={mode:cloud?"cloud":"local",
   async notes(){if(cloud)return (await req("GET","customerNotes",undefined,true))||{};return jget("kfmx_cnotes",{})},
   async setNote(k,t){k=String(k).replace(/[.#$\[\]\/]/g,"_");if(cloud)return t?req("PUT","customerNotes/"+encodeURIComponent(k),{t:t,u:Date.now()},true):req("DELETE","customerNotes/"+encodeURIComponent(k),undefined,true);const m=jget("kfmx_cnotes",{});if(t)m[k]={t:t};else delete m[k];jset("kfmx_cnotes",m)},
   async orders(){if(cloud)return list(await req("GET","orders",undefined,true));return jget("kfmx_orders",[])},
+ async delOrder(id){if(cloud)return req("DELETE","orders/"+id,undefined,true);const a=jget("kfmx_orders",[]);jset("kfmx_orders",a.filter(x=>x.id!==id))},
  async setOrder(id,patch){if(cloud)return req("PATCH","orders/"+id,patch,true);const a=jget("kfmx_orders",[]),o=a.find(x=>x.id===id);if(o)Object.assign(o,patch);jset("kfmx_orders",a)},
  async setStatus(no,s,n){const v={s,n:n||"",t:Date.now()};if(cloud)return req("PUT","orderStatus/"+encodeURIComponent(no),v,true);const m=jget("kfmx_ost",{});m[no]=v;jset("kfmx_ost",m)},
  async statuses(nos){if(!cloud){const m=jget("kfmx_ost",{}),r={};nos.forEach(n=>{if(m[n])r[n]=m[n]});return r}const r={};await Promise.all(nos.slice(0,20).map(async n=>{try{const v=await req("GET","orderStatus/"+encodeURIComponent(n));if(v&&v.s)r[n]=v}catch(e){}}));return r},
@@ -703,7 +732,7 @@ const KFM_PRODUCTS=[
 </script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TABS=[["dash","📊 Dashboard"],["orders","📦 Orders"],["customers","👥 Customers"],["inventory","📦 Inventory"],["suppliers","🚚 Suppliers"],["purchases","🧾 Purchases"],["expenses","💸 Expenses"],["staff","🧑‍💼 Staff"],["analytics","📈 Analytics"],["tools","🧰 Tools"],["products","🛒 Products"],["offers","🏷 Offers"],["settings","⚙ Settings"],["reviews","⭐ Reviews"],["backup","🛡 Backup & activity"]];
+const TABS=[["dash","📊 Dashboard"],["feed","💸 Transactions"],["orders","📦 Orders"],["customers","👥 Customers"],["inventory","📦 Inventory"],["suppliers","🚚 Suppliers"],["purchases","🧾 Purchases"],["expenses","💸 Expenses"],["staff","🧑‍💼 Staff"],["analytics","📈 Analytics"],["tools","🧰 Tools"],["products","🛒 Products"],["offers","🏷 Offers"],["settings","⚙ Settings"],["reviews","⭐ Reviews"],["backup","🛡 Backup & activity"]];
 let S={},tab="orders",shown=60,q="",cat="all",ORD=[],PEND=[],tm,photoFor=null;
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
 let om=(()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()})(),of="all";
@@ -726,13 +755,39 @@ async function boot(){
   $("tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}${t[0]==="orders"?'<span class="nb" id="nb" hidden></span>':""}</button>`).join("");
   go("dash");initAlerts();pollOrders();setInterval(pollOrders,15000);
 }
-function go(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({dash:vDash,tools:vTools,orders:vOrders,customers:vCustomers,inventory:vInventory,suppliers:vSuppliers,purchases:vPurchases,expenses:vExpenses,staff:vStaff,analytics:vAnalytics,products:vProducts,offers:vOffers,settings:vSettings,reviews:vReviews,backup:vBackup})[t]()}
+function go(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({dash:vDash,feed:vFeed,tools:vTools,orders:vOrders,customers:vCustomers,inventory:vInventory,suppliers:vSuppliers,purchases:vPurchases,expenses:vExpenses,staff:vStaff,analytics:vAnalytics,products:vProducts,offers:vOffers,settings:vSettings,reviews:vReviews,backup:vBackup})[t]()}
 $("tabs").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
 function commit(){$("st").textContent="Saving…";clearTimeout(tm);tm=setTimeout(async()=>{try{await KFM.saveStore(S);$("st").textContent=KFM.mode==="cloud"?"Published ✓ live for everyone":"Saved (this browser only)"}catch(e){$("st").textContent="Save failed: "+e.message}},500)}
 
 /* ---- orders ---- */
 function mk(o){const d=new Date(o.created||0);return d.getFullYear()*12+d.getMonth()}
 function curList(){return ORD.filter(o=>mk(o)===om&&(of==="all"||o.status===of))}
+
+/* ---- transactions feed + delete order ---- */
+let ff="all",ftShown=0;
+const FCOL=["#0b6b3a","#e8710a","#7b3fb5","#1a73c8","#c2185b","#00897b","#8d6e00"];
+function fcol(s){let h=0;for(const c of String(s||"?"))h=(h*31+c.charCodeAt(0))%997;return FCOL[h%FCOL.length]}
+function vFeed(){$("main").innerHTML='<div class="fw"><div class="fhero"><span>Total received</span><b id="ftot">'+money(0)+'</b><small id="fsub"></small></div><div class="ftick" id="ftkw" hidden><div id="ftk"></div></div><div class="pills" id="fpl" style="margin-bottom:6px"></div><div id="flist"></div></div>';ftShown=0;drawFeed()}
+function drawFeed(){if(tab!=="feed"||!$("flist"))return;
+ const all=ORD.slice().sort((a,b)=>(b.created||0)-(a.created||0)),list=all.filter(o=>ff==="all"||o.status===ff);
+ const rec=all.filter(isPaid).reduce((x,o)=>x+(+o.total||0),0),pend=all.filter(o=>o.status==="Pending");
+ const el=$("ftot"),from=ftShown,t0=performance.now();ftShown=rec;
+ (function f(t){const k=Math.min(1,(t-t0)/900),v=from+(rec-from)*(1-Math.pow(1-k,3));el.textContent=money(Math.round(v));if(k<1&&$("ftot")===el)requestAnimationFrame(f)})(t0);
+ $("fsub").textContent=all.length+" transactions · "+pend.length+" waiting ("+money(pend.reduce((x,o)=>x+(+o.total||0),0))+")";
+ const tk=all.slice(0,12).map(o=>"<i>"+esc(o.name||"Customer")+" <b>"+money(o.total)+"</b> · "+esc(o.payment||"")+"</i>").join("");
+ $("ftkw").hidden=!tk;$("ftk").innerHTML=tk+tk;
+ $("fpl").innerHTML=[["all","All"],["Pending","Pending"],["Paid","Paid"],["Delivered","Delivered"],["Cancelled","Cancelled"]].map(([k,t])=>`<button class="pill${ff===k?" on":""}" data-ff="${k}">${t} (${k==="all"?all.length:all.filter(o=>o.status===k).length})</button>`).join("");
+ if(!list.length){$("flist").innerHTML='<div class="fempty">🦘<br>No transactions here yet.</div>';return}
+ const td=new Date().toDateString(),yd=new Date(Date.now()-864e5).toDateString();let last="",h="",n=0;
+ list.forEach(o=>{const d=new Date(o.created||0),ds=d.toDateString();if(ds!==last){last=ds;h+='<div class="fday">'+(ds===td?"Today":ds===yd?"Yesterday":d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"}))+"</div>"}
+  const cls=o.status==="Cancelled"?"c":o.status==="Pending"?"p":"",nm=o.name||"Customer",id=esc(o.id);
+  h+=`<div class="ftx ${cls}" data-fx="${id}" data-fxrow="${id}" style="animation-delay:${Math.min(n++,14)*.04}s"><div class="fr"><div class="fav2" style="background:${fcol(nm)}">${esc(nm.trim().charAt(0).toUpperCase()||"?")}</div><div class="fm"><b>${esc(nm)}</b><small>${esc(o.payment||"")}${o.trxid?" · "+esc(o.trxid):""} · ${d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</small></div><div class="fa"><b>${cls==="c"?"":"+"}${money(o.total)}</b><br><span class="stc st-${esc(o.status||"Pending")}">${esc(o.status||"Pending")}</span></div></div><div class="fx"><div>${esc(o.orderno||o.id)} · ${esc((o.mode||"")+" "+(o.when||""))}</div><div>${esc(o.phone||"")} ${esc(o.address||"")}</div><div style="margin-top:6px">${esc(o.items||"").replace(/\n/g,"<br>")}</div><div class="acts"><button class="btn alt sm" data-rc="${id}">🧾 Receipt</button><button class="btn alt sm" data-wa="${id}">💬 WhatsApp</button><button class="btn alt sm" data-dord="${id}" style="color:#c62828;border-color:#c62828">🗑 Delete</button></div></div></div>`});
+ $("flist").innerHTML=h}
+function delOrd(id){const o=ORD.find(x=>x.id===id)||{};
+ if(!confirm("Delete order "+(o.orderno||id)+" ("+(o.name||"customer")+", "+money(o.total)+") permanently?\n\nThis cannot be undone."))return;
+ KFM.delOrder(id).then(()=>{const row=document.querySelector('[data-fxrow="'+id+'"]');if(row)row.classList.add("gone");
+  setTimeout(()=>{ORD=ORD.filter(x=>x.id!==id);try{updateBadge()}catch(e){}if(tab==="orders")drawOrders();if(tab==="feed")drawFeed();if(tab==="dash")drawDash();if(tab==="customers")drawCust();toast("🗑 Order deleted")},row?380:0)}).catch(x=>alert("Could not delete: "+x.message))}
+
 function vOrders(){$("main").innerHTML='<div class="card" style="padding:0;overflow:hidden"><div class="mnav"><button id="mprev" aria-label="Previous month">‹</button><b id="mlabel"></b><button id="mnext" aria-label="Next month">›</button></div><div class="pills opills" id="opills" style="padding:12px"></div></div><div class="stats" id="ost"></div><div class="card"><h2>Orders <button class="btn alt sm" id="oref">Refresh</button> <button class="btn alt sm" id="ocsv">Export this month (CSV)</button></h2><div class="tw"><table><thead><tr><th>Date</th><th>Customer</th><th>Total</th><th>Payment</th><th>Items</th><th>Status</th></tr></thead><tbody id="obody"></tbody></table></div><p class="mut" id="onone"></p></div><details class="card"><summary><b>All months summary</b></summary><div class="tw"><table><thead><tr><th>Month</th><th>Orders</th><th>Paid / delivered ৳</th></tr></thead><tbody id="msum"></tbody></table></div></details>';
  const nowm=(()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()})();
  $("mprev").onclick=()=>{om--;drawOrders()};$("mnext").onclick=()=>{if(om<nowm){om++;drawOrders()}};
@@ -840,7 +895,7 @@ function drawOrders(){if(tab!=="orders"||!$("obody"))return;
  $("opills").innerHTML=[["all","All"],["Pending","Pending"],["Paid","Paid"],["Delivered","Delivered"],["Cancelled","Cancelled"]].map(([k,t])=>`<button class="pill${of===k?" on":""}" data-of="${k}">${t} (${k==="all"?inM.length:inM.filter(o=>o.status===k).length})</button>`).join("");
  const paid=inM.filter(isPaid);
  $("ost").innerHTML=`<div><b>${inM.length}</b>Orders this month</div><div><b>${inM.filter(o=>o.status==="Pending").length}</b>Pending</div><div><b>${money(paid.reduce((x,o)=>x+(+o.total||0),0))}</b>Paid / delivered</div>`;
- $("obody").innerHTML=list.map(o=>`<tr><td>${new Date(o.created||0).toLocaleString()}<br><span class="mut">${esc(o.orderno||o.id)}</span></td><td>${esc(o.name||"")}<br><span class="mut">${esc(o.phone||"")}</span><br><span class="mut">${esc(o.address||"")}</span><br><span class="mut">${esc((o.mode||"")+" · "+(o.when||""))}</span></td><td><b>${money(o.total)}</b></td><td>${esc(o.payment||"")}<br><span class="mut">${esc(o.trxid||"")}</span></td><td class="mut">${esc(o.items||"").replace(/\n/g,"<br>")}</td><td><select data-oid="${esc(o.id)}">${["Pending","Paid","Delivered","Cancelled"].map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select><br><button class="btn alt sm" data-rc="${esc(o.id)}" style="margin-top:6px">🧾 Receipt</button> <button class="btn alt sm" data-wa="${esc(o.id)}" style="margin-top:6px">📲 Message</button></td></tr>`).join("");
+ $("obody").innerHTML=list.map(o=>`<tr><td>${new Date(o.created||0).toLocaleString()}<br><span class="mut">${esc(o.orderno||o.id)}</span></td><td>${esc(o.name||"")}<br><span class="mut">${esc(o.phone||"")}</span><br><span class="mut">${esc(o.address||"")}</span><br><span class="mut">${esc((o.mode||"")+" · "+(o.when||""))}</span></td><td><b>${money(o.total)}</b></td><td>${esc(o.payment||"")}<br><span class="mut">${esc(o.trxid||"")}</span></td><td class="mut">${esc(o.items||"").replace(/\n/g,"<br>")}</td><td><select data-oid="${esc(o.id)}">${["Pending","Paid","Delivered","Cancelled"].map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select><br><button class="btn alt sm" data-dord="${esc(o.id)}" style="color:#c62828;border-color:#c62828">🗑 Delete</button> <button class="btn alt sm" data-rc="${esc(o.id)}" style="margin-top:6px">🧾 Receipt</button> <button class="btn alt sm" data-wa="${esc(o.id)}" style="margin-top:6px">📲 Message</button></td></tr>`).join("");
  $("onone").textContent=list.length?"":(ORD.length?"No orders for this month / filter.":"No orders yet. New orders from the public site appear here.");
  const mm={};ORD.forEach(o=>{const k=mk(o);(mm[k]=mm[k]||{n:0,t:0}).n++;if(isPaid(o))mm[k].t+=+o.total||0});
  $("msum").innerHTML=Object.keys(mm).sort((x,y)=>y-x).map(k=>`<tr><td>${MN[k%12]}, ${Math.floor(k/12)}</td><td>${mm[k].n}</td><td>${money(mm[k].t)}</td></tr>`).join("")||'<tr><td colspan="3" class="mut">No orders yet</td></tr>'}
@@ -859,7 +914,7 @@ async function pollOrders(){let r;try{r=(await KFM.orders()).sort((a,b)=>(b.crea
  if(!polled){polled=true;if(!lastSeen){lastSeen=mx;localStorage.setItem("kfm_lastseen",mx)}}
  const fresh=ORD.filter(o=>(o.created||0)>lastSeen);
  if(fresh.length){lastSeen=mx;localStorage.setItem("kfm_lastseen",mx);alertNew(fresh)}
- updateBadge();drawOrders();if(tab==="customers")drawCust();if(tab==="dash")drawDash()}
+ updateBadge();drawOrders();drawFeed();if(tab==="customers")drawCust();if(tab==="dash")drawDash()}
 function bellLabel(){const b=$("bell");if(!b)return;b.textContent=("Notification"in window&&Notification.permission==="granted")?"🔔 Alerts on":"🔔 Enable alerts"}
 function initAlerts(){bellLabel();if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
  document.addEventListener("pointerdown",()=>{const c=ac();c&&c.resume&&c.resume()},{once:true});
@@ -1070,7 +1125,7 @@ function drawRev(){if(tab!=="reviews")return;$("rp").innerHTML=PEND.length?PEND.
  $("ra").innerHTML=S.reviews.length?S.reviews.map((r,i)=>`<p><b>${"★".repeat(r.r)}</b> ${esc(r.n)} – ${esc(r.en)} <button class="btn alt sm" data-rrm="${i}">Remove</button></p>`).join(""):'<span class="mut">None yet.</span>'}
 
 /* ---- one handler for every edit ---- */
-const M=$("main");M.addEventListener("click",e=>{const b=e.target.closest("[data-wa]");if(b)waOrder(b.dataset.wa);const r=e.target.closest("[data-rc]");if(r)openRc(r.dataset.rc)});
+const M=$("main");M.addEventListener("click",e=>{const dl=e.target.closest("[data-dord]");if(dl){delOrd(dl.dataset.dord);return}const ffb=e.target.closest("[data-ff]");if(ffb){ff=ffb.dataset.ff;drawFeed();return}const fxr=e.target.closest("[data-fx]");if(fxr&&!e.target.closest("button"))fxr.classList.toggle("open");const b=e.target.closest("[data-wa]");if(b)waOrder(b.dataset.wa);const r=e.target.closest("[data-rc]");if(r)openRc(r.dataset.rc)});
 M.addEventListener("change",e=>{const t=e.target,d=t.dataset;
  if(d.oid){const o=ORD.find(x=>x.id===d.oid)||{},ns=t.value;let note="";
    if(ns==="Cancelled"){const r=prompt("Cancel this order?\n\nType a reason to show the customer (optional), then press OK.\nPress Cancel to keep the order as it was.","");if(r===null){t.value=o.status||"Pending";return}note=r.trim()}

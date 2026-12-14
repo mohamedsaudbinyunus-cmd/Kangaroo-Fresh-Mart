@@ -1,0 +1,8 @@
+(function(){try{var t=localStorage.getItem("kfm_theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".rv").forEach(function(el,i){el.style.setProperty("--d",(i%4)*.08+"s");io.observe(el)});
+var p=document.getElementById("prog");addEventListener("scroll",function(){var h=document.documentElement;p&&(p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%")},{passive:true});
+document.addEventListener("click",function(e){var b=e.target.closest(".btn");if(!b)return;var r=b.getBoundingClientRect(),s=document.createElement("span");s.className="rip";var d=Math.max(r.width,r.height);s.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";b.appendChild(s);setTimeout(function(){s.remove()},600)});
+document.querySelectorAll("[data-count]").forEach(function(el){var n=+el.dataset.count,io2=new IntersectionObserver(function(x){if(x[0].isIntersecting){var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(el.dataset.suf||"");k<1&&requestAnimationFrame(f)})(t0);io2.disconnect()}});io2.observe(el)});
+var f=document.getElementById("cf");f&&f.addEventListener("submit",function(e){e.preventDefault();var v=function(i){return encodeURIComponent(document.getElementById(i).value)};location.href="https://wa.me/8801882475941?text="+encodeURIComponent("Hello Kangaroo Fresh Mart! ")+"%0AName: "+v("n")+"%0APhone: "+v("p")+"%0A"+v("m")});
+})();

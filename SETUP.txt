@@ -74,3 +74,13 @@ index.html, admin.html, apple-touch-icon.png, icon-192.png, icon-512.png,
 manifest.json, admin-manifest.json, sw.js, and the images folder.
 The icon/manifest files make the Kangaroo logo appear on the phone home screen.
 After uploading, delete the old home-screen shortcut and add it again.
+
+
+=== NEW IN THIS VERSION ===
+Upload these extra files too (same folder as index.html):
+about.html, delivery.html, recipes.html, tips.html, contact.html, site.css, site.js
+
+TRANSACTIONS + DELETE (admin)
+  admin.html and KFM_Advanced_Admin.html now have a "Transactions" tab (live total, ticker, scrolling feed)
+  and a Delete button on every order (Orders tab and Transactions tab). Deleting asks first and cannot be undone.
+  Cloud mode: your Firebase rules already let only the owner write to orders, so delete works for you only.
