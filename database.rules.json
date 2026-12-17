@@ -1,0 +1,178 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "admins": {
+      ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
+      ".write": false
+    },
+    "store": {
+      ".read": true,
+      ".write": "auth != null && (root.child('admins').child(auth.uid).val() === 'owner' || auth.token.email === 'OWNER_EMAIL')",
+      ".validate": "newData.hasChildren()"
+    },
+    "photos": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === 'owner' || auth.token.email === 'OWNER_EMAIL')",
+        ".validate": "newData.isString() && newData.val().length < 800000"
+      }
+    },
+    "orders": {
+      ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
+      ".indexOn": [
+        "created",
+        "status"
+      ],
+      "$id": {
+        ".write": "(auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')) || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['orderno', 'name', 'phone', 'items', 'total', 'created']) && (newData.child('status').val() === 'Pending' || (auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')))",
+        "orderno": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+        },
+        "time": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 160"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 24"
+        },
+        "mode": {
+          ".validate": "newData.isString() && newData.val().length <= 24"
+        },
+        "address": {
+          ".validate": "newData.isString() && newData.val().length <= 400"
+        },
+        "when": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "payment": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "trxid": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "paidfrom": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "items": {
+          ".validate": "newData.isString() && newData.val().length <= 6000"
+        },
+        "total": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+        },
+        "discount": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+        },
+        "tip": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+        },
+        "coupon": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "note": {
+          ".validate": "newData.isString() && newData.val().length <= 600"
+        },
+        "status": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "created": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')"
+        },
+        "type": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        }
+      }
+    },
+    "orderStatus": {
+      "$orderno": {
+        ".read": true,
+        ".write": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
+        ".validate": "newData.hasChildren(['s'])",
+        "s": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "n": {
+          ".validate": "newData.isString() && newData.val().length <= 400"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "customers": {
+      ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
+      "$id": {
+        ".write": "(auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')) || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['name', 'phone'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 160"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length <= 24"
+        },
+        "address": {
+          ".validate": "newData.isString() && newData.val().length <= 400"
+        },
+        "time": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "created": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "customerNotes": {
+      ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
+      ".write": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')"
+    },
+    "reviewsPending": {
+      ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
+      "$id": {
+        ".write": "(auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')) || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['name', 'rating', 'comment'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "rating": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5"
+        },
+        "comment": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 800"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length <= 24"
+        },
+        "time": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "created": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "type": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kangaroo Fresh Mart – Fresh food, great value, everyday</title>
 <meta name="description" content="Order fresh vegetables, fruit, fish, dairy and groceries online from Kangaroo Fresh Mart. Pay by bKash, Nagad, card or cash. Pickup or delivery.">
-<meta name="theme-color" content="#0b6b3a">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="canonical" href="https://mohamedsaudbinyunus-cmd.github.io/Kangaroo-Fresh-Mart/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Kangaroo Fresh Mart – Fresh food, great value, everyday"><meta property="og:description" content="Order fresh vegetables, fruit, fish, dairy and groceries online. Pay by bKash, Nagad, card or cash.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Kangaroo Fresh">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Kangaroo Fresh Mart","telephone":"+8801882475941","slogan":"Fresh food. Great value. Everyday.","paymentAccepted":"bKash, Nagad, Rocket, Upay, Card, Cash","openingHours":"Mo-Su 08:00-22:00","priceRange":"৳৳","sameAs":["https://www.facebook.com/share/1YJD779mSB/?mibextid=wwXIfr"]}</script>
 <script>try{var th=localStorage.getItem("kfm_theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=th}catch(e){}document.documentElement.classList.add("js")</script>
 <style>
@@ -847,12 +847,24 @@ dialog::backdrop{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(6px);ba
 .bin .side.l{left:0;transform:skewY(-8deg);transform-origin:left top}.bin .side.r{right:0;transform:scaleX(-1) skewY(-8deg);transform-origin:right top}
 .sign{position:absolute;left:3%;bottom:calc(var(--hb) - 6px);z-index:31;background:#141414;color:#fff;border-radius:6px;padding:8px 14px;line-height:1.15;transform:rotate(-3deg);box-shadow:0 6px 14px rgba(0,0,0,.3);border:1px solid #333;display:none}
 .sign b{display:block;font-size:15px;letter-spacing:-.01em}.sign span{font-size:11.5px;opacity:.7}
-.kroo{position:absolute;bottom:14px;left:0;width:84px;height:auto;will-change:transform;z-index:45;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
 .stk-cta{position:absolute;left:0;right:0;bottom:20px;display:flex;gap:10px;justify-content:center;opacity:0;transform:translateY(16px);pointer-events:none;z-index:40}
 .stk-cta.on{pointer-events:auto}
 .stk-cta .btn{padding:13px 28px;font-size:17px}
-@media(max-width:760px){.kroo{width:60px}.stk-txt{padding-top:24px}.stk-txt p{font-size:15px}.stk-stage{margin-bottom:76px}.sign{display:none}}
+@media(max-width:760px){.rooc{width:96px;right:-4px}.stk-txt{padding-top:24px}.stk-txt p{font-size:15px}.stk-stage{margin-bottom:76px}.sign{display:none}}
 @media(prefers-reduced-motion:reduce){.stackwrap{height:auto}.stk{position:relative;height:auto;min-height:580px}.stk-stage{min-height:420px}.stk-cta{opacity:1;transform:none;pointer-events:auto}.orb>img{animation:none!important}}
+
+.rooc{position:absolute;z-index:46;right:calc(50% - min(360px,48vw) - 178px);bottom:78px;width:176px;will-change:transform;pointer-events:none}
+.roo-hop{transform-origin:50% 100%;animation:khop 2.6s cubic-bezier(.3,.7,.4,1) infinite}
+.rooc svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12))}
+@keyframes khop{0%,56%,100%{transform:translateY(0) scale(1,1)}8%{transform:translateY(0) scale(1.05,.94)}30%{transform:translateY(-30px) scale(.97,1.04) rotate(-2deg)}46%{transform:translateY(0) scale(1.04,.95)}}
+.k-tail{transform-origin:116px 205px;animation:ktail 2.6s ease-in-out infinite}
+@keyframes ktail{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg)}60%{transform:rotate(5deg)}}
+.k-earb{transform-origin:90px 40px;animation:kear 3.4s ease-in-out infinite}
+@keyframes kear{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(14deg)}95%{transform:rotate(-6deg)}}
+.k-arm{transform-origin:90px 106px}
+.rooc.waving .k-arm{animation:kwave .7s ease-in-out infinite}
+@keyframes kwave{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg)}}
+@media(prefers-reduced-motion:reduce){.roo-hop,.k-tail,.k-earb{animation:none}}
 
 .orb>img{animation:roo 2.4s cubic-bezier(.3,.7,.4,1) infinite!important;transform-origin:50% 100%}
 @keyframes roo{0%,100%{transform:translateY(0) scale(1.03,.96)}18%{transform:translateY(0) scale(.97,1.04)}50%{transform:translateY(-22px) rotate(-2deg) scale(1)}80%{transform:translateY(0) scale(1.03,.96)}}
@@ -899,7 +911,21 @@ footer a.soc2:hover,.fcols a.soc2:hover{color:#fff;background:var(--gb)}
  <div class="bin"><div class="bin-front"></div><i class="rim"></i><i class="side l"></i><i class="side r"></i></div>
  <div class="sign"><b>Fresh apples</b><span>Picked today</span></div>
 </div>
-<img class="kroo" data-logo alt="">
+<div class="rooc" id="rooc" aria-hidden="true"><div class="roo-hop"><svg viewBox="0 0 220 270" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="kfur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6a447"/><stop offset=".6" stop-color="#e57a1f"/><stop offset="1" stop-color="#c25a12"/></linearGradient><linearGradient id="kbel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7c2"/><stop offset="1" stop-color="#f5c98b"/></linearGradient></defs>
+<ellipse cx="108" cy="257" rx="78" ry="9" fill="#000" opacity=".16"/>
+<g class="k-tail"><path d="M118 196C162 202 196 226 208 258C190 246 156 240 112 228Z" fill="url(#kfur)"/><path d="M118 205C150 212 178 226 196 246" stroke="#b9530f" stroke-width="2" fill="none" opacity=".35"/></g>
+<path d="M92 142C66 160 70 208 98 224L152 232C154 220 134 212 124 204C132 178 124 150 106 138Z" fill="url(#kfur)"/>
+<path d="M58 236L130 236C138 244 132 254 120 254L48 254C40 248 46 240 58 236Z" fill="#d46a16"/><path d="M48 254L120 254" stroke="#8d3d09" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+<path d="M96 58C124 68 142 112 134 162C128 202 106 218 88 206C70 192 78 150 82 118C84 92 88 72 96 58Z" fill="url(#kfur)"/>
+<path d="M92 92C84 120 80 156 86 188C98 198 112 184 116 160C120 132 112 104 100 88Z" fill="url(#kbel)"/>
+<g class="k-earb"><path d="M78 34C80 10 92 -4 102 -6C106 10 100 28 92 42Z" fill="#d4691a"/></g>
+<path d="M72 36C64 12 70 -4 80 -10C88 6 86 26 80 42Z" fill="url(#kfur)"/><path d="M76 30C72 14 74 4 79 -2C82 10 82 22 80 32Z" fill="#ffd0c0" opacity=".85"/>
+<path d="M82 44C70 26 46 24 32 40L8 58C2 64 6 72 16 72L44 70C60 70 78 62 86 50Z" fill="url(#kfur)"/>
+<path d="M30 56C22 62 14 66 12 68" stroke="#7a3508" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".5"/>
+<ellipse cx="9" cy="62" rx="5.5" ry="4.2" fill="#3a1a08"/><circle cx="46" cy="46" r="4.6" fill="#2a1206"/><circle cx="47.4" cy="44.6" r="1.5" fill="#fff"/>
+<g class="k-arm"><path d="M90 104C78 108 68 116 64 128C70 132 80 128 92 118Z" fill="#d4691a"/><path d="M64 128C60 130 58 126 62 124" stroke="#3a1a08" stroke-width="2" stroke-linecap="round" fill="none"/></g>
+</svg></div></div>
 <div class="stk-cta"><a class="btn" id="buynow" href="#shop">Buy now</a><a class="btn alt" id="stkwa" target="_blank" rel="noopener" href="https://wa.me/8801882475941">Order on WhatsApp</a></div>
 </div></section>
 <section id="shop"><div class="wrap">
@@ -1900,7 +1926,7 @@ var o=document.querySelector(".orb");if(o&&!m&&matchMedia("(hover:hover)").match
 })()</script><script>
 (function(){
 var sc=document.getElementById("stack");if(!sc)return;
-var st=document.getElementById("stage"),roo=sc.querySelector(".kroo"),cta=sc.querySelector(".stk-cta"),bin=st.querySelector(".bin");
+var st=document.getElementById("stage"),roo=document.getElementById("rooc"),cta=sc.querySelector(".stk-cta"),bin=st.querySelector(".bin");
 var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* realistic apple symbols: 4 varieties */
 var V={R:["#ff7a63","#d4241b","#6e0b10","#ff9a85"],D:["#ee5348","#a3141c","#4e0910","#ff8070"],G:["#e2f08a","#86b535","#38651a","#f3ffb4"],Y:["#ffe27a","#f2a434","#c24b1e","#fff0a8"]};
@@ -1934,7 +1960,7 @@ function layout(){vw=innerWidth;W=st.clientWidth;H=st.clientHeight;
  if(n0!==cn){cn=n0;build(n0)}
  var sp=S*.88,base=H-hb-S*.62;
  A.forEach(function(a){var rowW=a.c*sp;a.tx=(W-rowW)/2+a.k*sp+(a.j-.5)*S*.12;a.ty=base-a.r*S*.6+(a.j2-.5)*S*.07;a.rot=(a.j3-.5)*26;a.sz=S*(.96+a.j*.1);a.el.style.width=a.el.style.height=a.sz+"px";a.off=a.sz*0});
- roo.style.width=(vw<760?60:84)+"px";update()}
+ update()}
 function cl(x){return x<0?0:x>1?1:x}
 function update(){
  var r=sc.getBoundingClientRect(),tot=sc.offsetHeight-document.documentElement.clientHeight+56,p=rm?1:cl(-r.top/tot);
@@ -1947,8 +1973,8 @@ function update(){
   else{var b=(t-.78)/.22;y=a.ty-Math.abs(Math.sin(b*Math.PI*1.6))*(1-b)*S*.28;rot=a.rot}
   a.el.style.opacity=1;a.el.style.transform="translate3d("+x+"px,"+y+"px,0) rotate("+rot+"deg)"});
  var q=cl((p-.8)/.12);cta.style.opacity=q;cta.style.transform="translateY("+(16*(1-q))+"px)";cta.classList.toggle("on",q>.5);
- var rx=-100+p*(vw+200),hop=rm?0:Math.abs(Math.sin(p*38))*34;
- roo.style.transform="translate3d("+rx+"px,"+(-hop)+"px,0)";roo.style.opacity=p>=.999&&!rm?0:1}
+ var e=cl(p/.12),rx=(1-e)*(vw*.5+200),arc=rm?0:Math.abs(Math.sin(e*Math.PI*5))*40*(1-e*.5)*(e<1?1:0);
+ roo.style.transform="translate3d("+rx+"px,"+(-arc)+"px,0)";roo.classList.toggle("waving",p>.82)}
 var tick=false;function onS(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;update()})}}
 addEventListener("scroll",onS,{passive:true});addEventListener("resize",layout);layout();setTimeout(layout,600);
 document.getElementById("buynow").addEventListener("click",function(e){e.preventDefault();

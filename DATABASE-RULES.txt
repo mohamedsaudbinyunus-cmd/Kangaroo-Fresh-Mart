@@ -1,0 +1,27 @@
+KANGAROO FRESH MART - DATABASE RULES (Firebase Realtime Database)
+================================================================
+File: database.rules.json   (replaces the older rules in SETUP.txt)
+
+HOW TO INSTALL (2 minutes)
+ 1. Open database.rules.json in a text editor. Replace OWNER_EMAIL (it appears many times) with the email you use to sign in to admin.html.
+ 2. Firebase console -> Build -> Realtime Database -> Rules -> paste the whole file -> Publish.
+ 3. Optional but recommended (real roles): sign in once to admin.html, then in Firebase console -> Authentication -> Users copy your User UID.
+    In Realtime Database -> Data add:   admins / <your UID> = "owner"
+    To add a helper who handles orders only: create them in Authentication, then add   admins / <their UID> = "staff"
+
+WHO CAN DO WHAT
+ Everyone (customers)  read shop data (store, photos) and an order's status by order number;
+                       create ONE new order, customer record or review - never edit or delete, never read other people's data.
+ staff                 read orders and customers, change order status, write order status messages, read and remove pending reviews.
+ owner                 everything staff can, plus change the shop (products, prices, offers, coupons, photos).
+ Nobody can change the admins list from the website - only from the Firebase console.
+
+WHAT THE RULES CHECK
+ - Orders must contain orderno, name, phone, items, total, created; total/discount/tip are numbers (max 10,000,000); text fields have length limits;
+   a customer can only create an order with status "Pending"; unknown fields are rejected for customers.
+ - Reviews: name, rating 1-5, comment up to 800 characters.
+ - Photos are limited to about 800 KB each.
+
+EXTRA PROTECTION AGAINST SPAM (recommended)
+ Firebase console -> Build -> App Check -> register the web app (reCAPTCHA) and turn on enforcement for Realtime Database.
+ In Authentication -> Settings turn OFF "create (sign-up)" so nobody else can make an account.
