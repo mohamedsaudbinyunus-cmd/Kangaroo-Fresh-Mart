@@ -57,7 +57,7 @@ HOW TO PUBLISH (put the shop online)
   Tip: keep the admin address private. Anyone can open the page, but only you can sign in and save.
 
 REAL PHOTOS
-  The site never shows fake photos. A product with no photo shows its emoji.
+  The site never shows fake photos. A product with no photo shows a clean line icon.
   Option A: in admin -> Products & photos, tap the camera button on a product: choose a photo from your device (it is shrunk automatically) or paste a photo link.
   Option B: put photo files in the images/ folder. Admin -> "Photo checklist (CSV)" lists the exact file name for every product.
   Use photos you took yourself or have the right to use.
@@ -84,3 +84,16 @@ TRANSACTIONS + DELETE (admin)
   admin.html and KFM_Advanced_Admin.html now have a "Transactions" tab (live total, ticker, scrolling feed)
   and a Delete button on every order (Orders tab and Transactions tab). Deleting asks first and cannot be undone.
   Cloud mode: your Firebase rules already let only the owner write to orders, so delete works for you only.
+
+
+=== NEW DESIGN (Apple-style) ===
+Upload ONE extra file with the others: kfm-icons.js  (it turns every emoji into a classic line icon; icons are Lucide, ISC licence).
+All pages now use the same clean design: white / light grey, one green accent, Inter font, no emoji, quiet animation.
+Changed: index.html, admin.html, KFM_Advanced_Admin.html, about/contact/delivery/recipes/tips.html, site.css. New: kfm-icons.js.
+Settings block (firebaseUrl / apiKey) and all shop logic are unchanged.
+
+SOCIAL ICONS (footer + Visit panel)
+  In index.html, find  social:{x:"",telegram:"",facebook:"...",instagram:"",tiktok:"",youtube:""}  and paste your page links (https://...).
+  Only links you fill in are shown. WhatsApp is shown automatically.
+SCROLL SCENE
+  The apple-stack section (id="stack") is in index.html. "Buy now" opens the basket checkout if the basket has items, otherwise jumps to the shop.
