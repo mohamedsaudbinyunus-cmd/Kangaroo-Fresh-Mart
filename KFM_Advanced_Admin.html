@@ -390,6 +390,10 @@ const K={mode:cloud?"cloud":"local",
  async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
  uid(){try{return JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).user_id||""}catch(e){return ""}},
  async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
+ uid(){try{return JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).user_id||""}catch(e){return ""}},
+ async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
+ uid(){try{return JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).user_id||""}catch(e){return ""}},
+ async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
  logout(){token="";sessionStorage.clear()}
 };
 window.KFM=K;
