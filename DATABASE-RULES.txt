@@ -6,3 +6,7 @@ KFM DATABASE RULES - 3 steps, no editing needed
 If the top bar says "Save blocked by Firebase rules": the rules were not published, or another account became owner first. In Firebase -> Authentication -> Users, check the account. In Realtime Database -> Data, open admins and make sure your admin ID (shown in that message) is there with the value "owner".
 
 Recommended: in Firebase -> Authentication -> Settings, turn OFF "Enable create (sign-up)" so nobody else can create an account.
+
+INBOX (customer chat)
+The rules file now also covers the chat (chatMeta and chatMsgs). If you published an older rules file, paste the new database.rules.json and Publish again, otherwise customers' messages will not send.
+Customers need no account: each visitor gets a private random chat ID on their own device. Only a signed-in admin can see the list of all conversations.

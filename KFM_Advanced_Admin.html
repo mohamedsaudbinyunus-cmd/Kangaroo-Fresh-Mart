@@ -394,6 +394,12 @@ const K={mode:cloud?"cloud":"local",
  async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
  uid(){try{return JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).user_id||""}catch(e){return ""}},
  async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
+ uid(){try{return JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).user_id||""}catch(e){return ""}},
+ async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
+ uid(){try{return JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).user_id||""}catch(e){return ""}},
+ async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
+ uid(){try{return JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).user_id||""}catch(e){return ""}},
+ async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
  logout(){token="";sessionStorage.clear()}
 };
 window.KFM=K;
@@ -754,7 +760,7 @@ const KFM_PRODUCTS=[
 </script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TABS=[["dash","📊 Dashboard"],["feed","💸 Transactions"],["orders","📦 Orders"],["customers","👥 Customers"],["tools","🧰 Tools"],["products","🛒 Products & photos"],["offers","🏷 Offers & coupons"],["settings","⚙ Store settings"],["reviews","⭐ Reviews"]];
+const TABS=[["dash","📊 Dashboard"],["feed","💸 Transactions"],["orders","📦 Orders"],["inbox","💬 Inbox"],["customers","👥 Customers"],["tools","🧰 Tools"],["products","🛒 Products & photos"],["offers","🏷 Offers & coupons"],["settings","⚙ Store settings"],["reviews","⭐ Reviews"]];
 let S={},tab="orders",shown=60,q="",cat="all",ORD=[],PEND=[],tm,photoFor=null;
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
 let om=(()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()})(),of="all";
@@ -777,7 +783,7 @@ async function boot(){
   $("tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}${t[0]==="orders"?'<span class="nb" id="nb" hidden></span>':""}</button>`).join("");
   go("dash");initAlerts();pollOrders();setInterval(pollOrders,15000);
 }
-function go(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({dash:vDash,feed:vFeed,tools:vTools,orders:vOrders,customers:vCustomers,products:vProducts,offers:vOffers,settings:vSettings,reviews:vReviews})[t]()}
+function go(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({dash:vDash,feed:vFeed,tools:vTools,orders:vOrders,inbox:()=>window.KFMInbox&&KFMInbox.view(),customers:vCustomers,products:vProducts,offers:vOffers,settings:vSettings,reviews:vReviews})[t]()}
 $("tabs").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
 function commit(){$("st").textContent="Saving…";clearTimeout(tm);tm=setTimeout(async()=>{try{await KFM.saveStore(S);$("st").textContent=KFM.mode==="cloud"?"Published ✓ live for everyone":"Saved (this browser only)"}catch(e){$("st").textContent=e.message==="PERMISSION"?"Save blocked by Firebase rules. Publish database.rules.json (see DATABASE-RULES.txt), then sign out and in again. Your admin ID: "+KFM.uid():"Save failed: "+e.message}},500)}
 
@@ -1174,4 +1180,5 @@ M.addEventListener("click",async e=>{const d=e.target.dataset;
  else if(d.rok){const r=PEND.find(x=>x.id===d.rok);S.reviews.push({n:r.name||r.n,r:r.rating||r.r||5,en:r.comment||r.en||"",bn:r.comment||r.en||""});await KFM.delPending(d.rok);commit();vReviews()}
  else if(d.rno){await KFM.delPending(d.rno);vReviews()}
  else if(d.rrm){S.reviews.splice(+d.rrm,1);commit();drawRev()}});
-</script></body></html>
+</script><script src="kfm-chat.js"></script>
+</body></html>
