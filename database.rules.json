@@ -3,30 +3,33 @@
     ".read": false,
     ".write": false,
     "admins": {
-      ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
-      ".write": false
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === 'owner' || (auth.uid === $uid && !root.child('admins').exists()))",
+        ".validate": "newData.val() === 'owner' || newData.val() === 'staff'"
+      }
     },
     "store": {
       ".read": true,
-      ".write": "auth != null && (root.child('admins').child(auth.uid).val() === 'owner' || auth.token.email === 'OWNER_EMAIL')",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === 'owner'",
       ".validate": "newData.hasChildren()"
     },
     "photos": {
       ".read": true,
       "$id": {
-        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === 'owner' || auth.token.email === 'OWNER_EMAIL')",
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === 'owner'",
         ".validate": "newData.isString() && newData.val().length < 800000"
       }
     },
     "orders": {
-      ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
       ".indexOn": [
         "created",
         "status"
       ],
       "$id": {
-        ".write": "(auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')) || (!data.exists() && newData.exists())",
-        ".validate": "newData.hasChildren(['orderno', 'name', 'phone', 'items', 'total', 'created']) && (newData.child('status').val() === 'Pending' || (auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')))",
+        ".write": "(auth != null && root.child('admins').child(auth.uid).exists()) || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['orderno', 'name', 'phone', 'items', 'total', 'created']) && (newData.child('status').val() === 'Pending' || (auth != null && root.child('admins').child(auth.uid).exists()))",
         "orderno": {
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
         },
@@ -85,7 +88,7 @@
           ".validate": "newData.isNumber()"
         },
         "$other": {
-          ".validate": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')"
+          ".validate": "auth != null && root.child('admins').child(auth.uid).exists()"
         },
         "type": {
           ".validate": "newData.isString() && newData.val().length <= 20"
@@ -95,7 +98,7 @@
     "orderStatus": {
       "$orderno": {
         ".read": true,
-        ".write": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
+        ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
         ".validate": "newData.hasChildren(['s'])",
         "s": {
           ".validate": "newData.isString() && newData.val().length <= 30"
@@ -112,9 +115,9 @@
       }
     },
     "customers": {
-      ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
       "$id": {
-        ".write": "(auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')) || (!data.exists() && newData.exists())",
+        ".write": "(auth != null && root.child('admins').child(auth.uid).exists()) || (!data.exists() && newData.exists())",
         ".validate": "newData.hasChildren(['name', 'phone'])",
         "name": {
           ".validate": "newData.isString() && newData.val().length <= 120"
@@ -140,13 +143,13 @@
       }
     },
     "customerNotes": {
-      ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
-      ".write": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')"
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
     },
     "reviewsPending": {
-      ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')",
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
       "$id": {
-        ".write": "(auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email === 'OWNER_EMAIL')) || (!data.exists() && newData.exists())",
+        ".write": "(auth != null && root.child('admins').child(auth.uid).exists()) || (!data.exists() && newData.exists())",
         ".validate": "newData.hasChildren(['name', 'rating', 'comment'])",
         "name": {
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"

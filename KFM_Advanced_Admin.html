@@ -349,7 +349,9 @@ const jget=(k,d)=>{try{const v=JSON.parse(LS.getItem(k));return v==null?d:v}catc
 const jset=(k,v)=>{try{LS.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 let token=sessionStorage.getItem("kfm_tok")||"";
 const url=(p,auth)=>DB+"/"+p+".json"+(auth&&token?"?auth="+encodeURIComponent(token):"");
-async function req(m,p,body,auth){const r=await fetch(url(p,auth),{method:m,headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+async function req(m,p,body,auth,retry){const r=await fetch(url(p,auth),{method:m,cache:"no-store",headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+ if(r.status===401&&auth&&!retry&&sessionStorage.getItem("kfm_rt")){await K.refresh();return req(m,p,body,auth,1)}
+ if(!r.ok){const e=new Error(r.status===401||r.status===403?"PERMISSION":"HTTP "+r.status);e.status=r.status;throw e}return r.json()}
 const list=o=>Object.keys(o||{}).map(k=>Object.assign({id:k},o[k]));
 const subs=[];let last="";
 const K={mode:cloud?"cloud":"local",
@@ -382,6 +384,12 @@ const K={mode:cloud?"cloud":"local",
   const d=await r.json();if(!r.ok||!d.idToken)throw new Error("Wrong email or password");
   token=d.idToken;sessionStorage.setItem("kfm_tok",token);sessionStorage.setItem("kfm_rt",d.refreshToken||"");setTimeout(K.refresh,Math.max(60,(+d.expiresIn||3600)-120)*1000)},
  async refresh(){const rt=sessionStorage.getItem("kfm_rt");if(!rt||!cloud)return;try{const r=await fetch((C.tokenUrl||"https://securetoken.googleapis.com/v1/token")+"?key="+encodeURIComponent(C.apiKey||"x"),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(rt)});const d=await r.json();if(d.id_token){token=d.id_token;sessionStorage.setItem("kfm_tok",token);setTimeout(K.refresh,3000*1000)}}catch(e){}},
+ uid(){try{return JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).user_id||""}catch(e){return ""}},
+ async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
+ uid(){try{return JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).user_id||""}catch(e){return ""}},
+ async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
+ uid(){try{return JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).user_id||""}catch(e){return ""}},
+ async claim(){if(!cloud||!token)return;const u=K.uid();if(!u)return;try{const r=await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{cache:"no-store"});const v=r.ok?await r.json():null;if(v)return;await fetch(DB+"/admins/"+u+".json?auth="+encodeURIComponent(token),{method:"PUT",body:'"owner"'})}catch(e){}},
  logout(){token="";sessionStorage.clear()}
 };
 window.KFM=K;
@@ -752,10 +760,10 @@ const money=n=>"৳"+Math.round(+n||0).toLocaleString();
 /* ---- sign in ---- */
 $("lmode").textContent=KFM.mode==="cloud"?"Cloud mode: your changes go live for every customer.":"Local mode: changes show only in this browser. See SETUP.txt for cloud mode.";
 if(KFM.mode==="local"){$("lemail").hidden=true;$("lpl").textContent="Admin PIN"}
-async function signIn(){$("lerr").textContent="";try{await KFM.login(KFM.mode==="cloud"?$("em").value.trim():$("pw").value,$("pw").value);boot()}catch(e){$("lerr").textContent=e.message}}
+async function signIn(){$("lerr").textContent="";try{await KFM.login(KFM.mode==="cloud"?$("em").value.trim():$("pw").value,$("pw").value);await KFM.claim();boot()}catch(e){$("lerr").textContent=e.message}}
 $("lgo").onclick=signIn;$("pw").onkeydown=e=>{if(e.key==="Enter")signIn()};
 $("out").onclick=()=>{KFM.logout();location.reload()};
-if(KFM.isAdmin())boot();
+if(KFM.isAdmin()){KFM.claim();boot()}
 
 async function boot(){
   $("login").hidden=true;$("app").hidden=false;$("mode").textContent=KFM.mode==="cloud"?"☁ Cloud":"💻 Local";
@@ -767,7 +775,7 @@ async function boot(){
 }
 function go(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({dash:vDash,feed:vFeed,tools:vTools,orders:vOrders,customers:vCustomers,products:vProducts,offers:vOffers,settings:vSettings,reviews:vReviews})[t]()}
 $("tabs").onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
-function commit(){$("st").textContent="Saving…";clearTimeout(tm);tm=setTimeout(async()=>{try{await KFM.saveStore(S);$("st").textContent=KFM.mode==="cloud"?"Published ✓ live for everyone":"Saved (this browser only)"}catch(e){$("st").textContent="Save failed: "+e.message}},500)}
+function commit(){$("st").textContent="Saving…";clearTimeout(tm);tm=setTimeout(async()=>{try{await KFM.saveStore(S);$("st").textContent=KFM.mode==="cloud"?"Published ✓ live for everyone":"Saved (this browser only)"}catch(e){$("st").textContent=e.message==="PERMISSION"?"Save blocked by Firebase rules. Publish database.rules.json (see DATABASE-RULES.txt), then sign out and in again. Your admin ID: "+KFM.uid():"Save failed: "+e.message}},500)}
 
 /* ---- orders ---- */
 function mk(o){const d=new Date(o.created||0);return d.getFullYear()*12+d.getMonth()}
