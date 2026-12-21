@@ -34,3 +34,12 @@ LIMITS
   (admin camera button, or files in images/ named as in the admin photo checklist).
   I tested everything in a browser in Local mode (no Firebase). Cloud mode uses the same data layer as before,
   but please place 2-3 test orders and send a test chat message after you publish.
+
+NEW: STALL BOARD (home page picture board) - edit it from admin
+  Admin > "Stall board" tab. For each of the 6 tiles you can choose the product (price tag + Add button),
+  upload a picture (or paste a link), and choose "Fill the tile" (photos) or "Show the whole picture" (cut-out PNG).
+  You can also change the name painted on the board and the red badge text, or hide the badge.
+  No picture set? The product's own photo is used; if it has none, the emoji shows.
+  Pictures are stored in your Firebase "photos" path (already allowed by database.rules.json), no new rules needed.
+NEW: Admin > Products > Category list > "Missing photo" shows only products that still have no picture.
+Files changed: admin.html, kfm-app.js, kfm.css

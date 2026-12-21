@@ -136,16 +136,24 @@ function renderGrid(){var a=list(),g=$("grid");
 function renderAisles(){$("aisles").innerHTML=CATS.map(function(c){return '<button class="aisle'+(c.k===cat?" on":"")+'" role="tab" aria-selected="'+(c.k===cat)+'" data-cat="'+esc(c.k)+'"><i style="--h:'+hue(c.k)+';background:linear-gradient(145deg,hsl('+hue(c.k)+' 75% 90%),hsl('+hue(c.k)+' 65% 78%))">'+(c.e||"🛒")+'</i>'+esc(U.lang==="bn"&&c.bn?c.bn:c.en)+'</button>'}).join("")}
 function renderDeals(){var a=PRODUCTS.filter(function(p){return p.old&&p.old>p.p&&p.stock!==0}).slice(0,12);
  $("deals").hidden=!a.length;$("drow").innerHTML=a.map(cardHtml).join("")}
+function heroPic(sl,i,p){
+ /* picture priority: picture set for this tile in admin > product photo > emoji */
+ if(sl&&sl.photo)return pic({e:p.e,img:"ph:hero"+(i+1)+"@"+sl.photo});
+ if(sl&&sl.img&&/^(https?:|data:)/.test(sl.img))return pic({e:p.e,img:sl.img});
+ return pic(p)}
 function renderHero(){
- var ids=["mango","tomato","milk","eggs","apple","rohu","banana","chicken","orange"],h="";var pick=[];
+ var ids=["mango","tomato","milk","eggs","apple","rohu","banana","chicken","orange"],h="",H=CONFIG.hero||{},slots=H.slots||[];var pick=[];
  ids.forEach(function(id){if(PM[id]&&pick.length<6)pick.push(PM[id])});
  for(var i=0;pick.length<6&&i<PRODUCTS.length;i++)if(pick.indexOf(PRODUCTS[i])<0)pick.push(PRODUCTS[i]);
- var cols=[135,28,200,45,350,100];
- $("crate").innerHTML=pick.map(function(p,i){var v=vOf(p),u=(UNITS[p.u]||["",""])[0].replace("per ","/");
-  return '<button class="cr" type="button" data-hero="'+esc(v.id)+'" style="background:linear-gradient(145deg,hsl('+hue(p.cat)+' 80% 88%),hsl('+hue(p.cat)+' 70% 72%))" aria-label="'+s("add")+' '+esc(nm(p))+'">'+(p.e||"🛒")+'<span class="tag">'+money(v.p)+u+'</span></button>'}).join("");
+ for(var j=0;j<6;j++){var sl=slots[j];if(sl&&sl.id&&PM[sl.id]&&PM[sl.id].base===sl.id)pick[j]=PM[sl.id]}
+ $("crate").innerHTML=pick.slice(0,6).map(function(p,i){var v=vOf(p),u=(UNITS[p.u]||["",""])[0].replace("per ","/"),sl=slots[i]||{};
+  return '<button class="cr'+(sl.fit==="contain"?" fit":"")+'" type="button" data-hero="'+esc(v.id)+'" style="background:linear-gradient(145deg,hsl('+hue(p.cat)+' 80% 88%),hsl('+hue(p.cat)+' 70% 72%))" aria-label="'+s("add")+' '+esc(nm(p))+'">'+heroPic(sl,i,p)+'<span class="tag">'+money(v.p)+u+'</span></button>'}).join("");
+ var bt=String(H.title||"").replace(/[\u0000-\u001f"\\]/g,"").slice(0,40).toUpperCase();
+ $("crate").parentNode.style.setProperty("--board",bt?'"'+bt+'"':'"KANGAROO FRESH MART"');
+ $("stamp").style.display=H.stampOff?"none":"";
  $("hchips").innerHTML=CATS.filter(function(c){return c.k!=="all"}).slice(0,7).map(function(c){return '<a class="chip" href="#shop" data-cat="'+esc(c.k)+'">'+esc(U.lang==="bn"&&c.bn?c.bn:c.en)+'</a>'}).join("");
  $("facts").innerHTML='<div><b>'+PRODUCTS.length+'+</b>'+s("f1")+'</div><div><b>'+s("f2v")+'</b>'+s("f2")+'</div><div><b>'+money(CONFIG.freeOver)+'</b>'+s("f3")+'</div>';
- $("stamp").innerHTML='<span>'+s("stampA")+'<br>'+s("stampB")+'<small>'+s("stampC")+'</small></span>'}
+ var sa=H.stamp||{};$("stamp").innerHTML='<span>'+esc(sa.a||s("stampA"))+'<br>'+esc(sa.b||s("stampB"))+'<small>'+esc(sa.c||s("stampC"))+'</small></span>'}
 function renderStatic(){
  var set=function(id,k){var e=$(id);if(e)e.textContent=s(k)};
  [["gTag","tag"],["gBtn","btn"],["gateSkip","skip"],["h1a","h1a"],["h1c","h1c"],["lead","lead"],["hsb","search"],["shopH","shopH"],["shopP","shopP"],["dealsH","dealsH"],["dealsP","dealsP"],["howH","howH"],["cpH","cpH"],["cpP","cpP"],["revH","revH"],["revP","revP"],["rfH","rfH"],["rfb","rfb"],["faqH","faqH"],["vH","vH"],["dTitle","basketT"],["odT","ordT"],["vChat","chatB"],["fql","sph"],["hql","sph"]].forEach(function(x){set(x[0],x[1])});
@@ -310,7 +318,7 @@ function applyStore(st){var x=st.settings||{};
  ["deliveryFee","freeOver","expressFee","openHour","closeHour"].forEach(function(k){if(x[k]!==undefined&&x[k]!=="")CONFIG[k]=+x[k]});
  ["whatsapp","phone","address","hours"].forEach(function(k){if(x[k])CONFIG[k]=x[k]});
  ["facebook","instagram","tiktok","youtube","x","telegram"].forEach(function(k){if(x[k]!==undefined)CONFIG.social[k]=x[k]});
- CONFIG.announce=x.announce||"";CONFIG.offer=st.offer||null;if(st.coupons)CONFIG.coupons=st.coupons;CONFIG.reviews=st.reviews||CONFIG.reviews||[];
+ CONFIG.announce=x.announce||"";CONFIG.hero=st.hero||null;CONFIG.offer=st.offer||null;if(st.coupons)CONFIG.coupons=st.coupons;CONFIG.reviews=st.reviews||CONFIG.reviews||[];
  var pm=function(k){return PAY.filter(function(m){return m.k===k})[0]};
  if(x.nagad){CONFIG.nagad=x.nagad;pm("nagad").num=x.nagad}
  ["bkash","rocket","upay"].forEach(function(k){if(x[k]&&pm(k))pm(k).num=x[k]});
@@ -321,6 +329,7 @@ function fullRender(){renderStatic();renderHero();renderAisles();renderGrid();re
  if($("co").classList.contains("on")&&step<4&&lastOrder===null)drawCo()}
 U.onLang=function(){WORDS[wi]&&($("swap").textContent=WORDS[wi][U.lang==="bn"?1:0]);fullRender()};
 KFM.onStore(applyStore);
+try{CONFIG.hero=(KFM.cache()||{}).hero||null}catch(e){}
 rebuild({});payList();fullRender();
 try{var qs=new URLSearchParams(location.search);if(qs.get("q")){q=qs.get("q");$("fq").value=q;renderGrid()}if(qs.has("orders"))setTimeout(openOrders,400)}catch(e){}
 KFM.start();setTimeout(checkStatus,1500);setInterval(checkStatus,45000);
