@@ -10,3 +10,8 @@ Recommended: in Firebase -> Authentication -> Settings, turn OFF "Enable create 
 INBOX (customer chat)
 The rules file now also covers the chat (chatMeta and chatMsgs). If you published an older rules file, paste the new database.rules.json and Publish again, otherwise customers' messages will not send.
 Customers need no account: each visitor gets a private random chat ID on their own device. Only a signed-in admin can see the list of all conversations.
+
+NEW IN THIS VERSION (chat v2)
+The chat now shows "seen" ticks, a typing indicator and order cards. These need the new rules:
+paste the full database.rules.json again (Firebase -> Realtime Database -> Rules) and press Publish.
+If you do not republish, chat still works; only seen ticks, typing and order cards fall back to plain text.

@@ -1,99 +1,36 @@
-KANGAROO FRESH MART - TWO FILES
-===============================
-  index.html   the shop your customers use
-  admin.html   your admin page (add / delete products, prices, stock, photos, offers, coupons, orders)
-  images/      (optional) real product photos
-Nothing else is needed. Each file contains everything inside it.
+KANGAROO FRESH MART - NEW WEBSITE (market-stall design, shutter entry, chat v2)
+==============================================================================
 
-THE ONE SETTING BLOCK
-  Open index.html AND admin.html in a text editor and find the block that starts with
-  "SHOP CONNECTION SETTINGS" (near the top of the first <script>). It must be the same in both files:
-      firebaseUrl:"..."   (same in both files)
-      apiKey:"..."        (needed in admin.html; may be left empty in index.html)
-      localPin:"1234"     (admin.html, Local mode only)
-  Leave firebaseUrl empty to try everything on your own computer (Local mode). For the real, published shop use Cloud mode (below).
+UPLOAD EVERYTHING in this folder to your hosting (GitHub Pages, Netlify, Cloudflare Pages), keeping the same folder layout:
+  index.html  about.html  delivery.html  recipes.html  tips.html  contact.html     the shop and pages
+  kfm.css  kfm-shell.js  kfm-app.js  kfm-chat.js  kfm-core.js  kfm-data.js  kfm-config.js
+  admin.html  KFM_Advanced_Admin.html  kfm-icons.js                                  your admin (unchanged, uses the new chat)
+  icon-192.png icon-512.png apple-touch-icon.png manifest.json admin-manifest.json sw.js
+  images/   (pay-bkash.png and pay-nagad.png are inside; add product photos here if you have them)
+  database.rules.json  DATABASE-RULES.txt
 
-TWO MODES
-  1) LOCAL (works now, nothing to set up): admin and shop share data only inside the SAME browser on the SAME device.
-     Use it to try everything. Open the two files through a web server or hosting (not by double-clicking), e.g. run:  python -m http.server
-     Admin PIN is the localPin value in admin.html (default 1234). This is only for trying; it is not real security.
+WHAT IS NEW
+  Entry        a shop shutter that rolls up when the visitor taps "Open the shop" (shown once per visit, can be skipped).
+  Design       new look: leaf green, mango price-tag yellow, chili red; light and dark mode; English and Bangla switch.
+  Shop         aisles, search, sort, size choices, deals, coupons, basket with free-delivery meter, 3-step checkout,
+               receipt (WhatsApp / print), live order tracking under "My orders", reviews, FAQ, opening hours.
+  Chat         customer widget: quick topics, name card, product cards, order cards, emoji, seen ticks, typing indicator,
+               sound + preview bubble for replies, retry on failed send, draft saved.
+               Admin inbox: unread filter, search, quick replies (add your own; right-click to remove), emoji,
+               product cards, typing indicator, sound when a customer writes, call / WhatsApp buttons.
 
-  2) CLOUD (needed for a real shop): changes made on your phone/computer reach ALL customers. Free Firebase account:
-     a. console.firebase.google.com -> Add project.
-     b. Build -> Realtime Database -> Create database. Copy its URL (looks like https://NAME-default-rtdb.firebaseio.com).
-     c. Build -> Authentication -> Get started -> Sign-in method -> Email/Password -> Enable. Then Users -> Add user: your email + a strong password. 
-        (Settings -> User actions: turn OFF "create (sign-up)" if you see it.)
-     d. Project settings -> General -> copy the "Web API key".
-     e. Realtime Database -> Rules: paste the rules below (replace OWNER_EMAIL with your email) -> Publish.
-     f. Fill firebaseUrl and apiKey in the setting block of BOTH index.html and admin.html. Then upload to hosting (Netlify, Cloudflare Pages, GitHub Pages).
-     g. Open admin.html, sign in with that email + password.
+SETTINGS
+  Edit kfm-config.js (Firebase URL and API key, phone, WhatsApp, hours, delivery fees, coupons, payment numbers).
+  Keep the Firebase URL and key the same as in admin.html. Most values can also be changed live in admin > Settings.
 
-  RULES (replace OWNER_EMAIL):
-  {
-    "rules": {
-      "store":  { ".read": true, ".write": "auth != null && auth.token.email == 'OWNER_EMAIL'" },
-      "photos": { ".read": true, ".write": "auth != null && auth.token.email == 'OWNER_EMAIL'" },
-      "orders": {
-        ".read": "auth != null && auth.token.email == 'OWNER_EMAIL'",
-        ".write": "auth != null && auth.token.email == 'OWNER_EMAIL'",
-        "$id": { ".write": "!data.exists()", ".validate": "newData.hasChildren(['total','items'])" }
-      },
-      "reviewsPending": {
-        ".read": "auth != null && auth.token.email == 'OWNER_EMAIL'",
-        ".write": "auth != null && auth.token.email == 'OWNER_EMAIL'",
-        "$id": { ".write": "!data.exists()" }
-      }
-    }
-  }
-  Meaning: everyone can READ the shop data; only you can CHANGE it or read orders; customers can only CREATE new orders/reviews.
+IMPORTANT - PUBLISH THE NEW DATABASE RULES
+  Firebase console -> Realtime Database -> Rules -> paste the full database.rules.json -> Publish.
+  Without it, chat still works, but seen ticks, typing and order cards fall back to plain text.
 
-HOW TO PUBLISH (put the shop online)
-  1. Finish CLOUD setup above first (otherwise customers will NOT see what you add or delete).
-  2. Go to app.netlify.com/drop (free) and drag the kangaroo-shop folder (or kangaroo-shop.zip) onto the page. You get a web address.
-  3. Customers open  https://YOUR-ADDRESS/            (index.html is the shop)
-     You open       https://YOUR-ADDRESS/admin.html   (sign in with your Firebase email + password)
-  4. In admin you can ADD products (one by one or many at once), DELETE products (one, or tick several), Restore deleted built-in products,
-     change prices/stock/photos, offers and coupons. The header says "Published - live for everyone" after each change.
-  Tip: keep the admin address private. Anyone can open the page, but only you can sign in and save.
-
-REAL PHOTOS
-  The site never shows fake photos. A product with no photo shows a clean line icon.
-  Option A: in admin -> Products & photos, tap the camera button on a product: choose a photo from your device (it is shrunk automatically) or paste a photo link.
-  Option B: put photo files in the images/ folder. Admin -> "Photo checklist (CSV)" lists the exact file name for every product.
-  Use photos you took yourself or have the right to use.
-
-NOT INCLUDED / LIMITS
-  - Customer<->owner live chat is not part of this version (orders, price/stock, offers, coupons, settings, photos, reviews are).
-  - Stock only shows "Sold out" at 0; it does not count down by itself.
-  - Payments are still confirmed by you (Transaction ID check). There is no automatic payment verification.
-  - The cloud mode was tested only against a simulated Firebase server here, not a real Firebase project. Test it with a few dummy orders first.
-
-
-=== FILES TO UPLOAD TO GITHUB (all in the repository root) ===
-index.html, admin.html, apple-touch-icon.png, icon-192.png, icon-512.png,
-manifest.json, admin-manifest.json, sw.js, and the images folder.
-The icon/manifest files make the Kangaroo logo appear on the phone home screen.
-After uploading, delete the old home-screen shortcut and add it again.
-
-
-=== NEW IN THIS VERSION ===
-Upload these extra files too (same folder as index.html):
-about.html, delivery.html, recipes.html, tips.html, contact.html, site.css, site.js
-
-TRANSACTIONS + DELETE (admin)
-  admin.html and KFM_Advanced_Admin.html now have a "Transactions" tab (live total, ticker, scrolling feed)
-  and a Delete button on every order (Orders tab and Transactions tab). Deleting asks first and cannot be undone.
-  Cloud mode: your Firebase rules already let only the owner write to orders, so delete works for you only.
-
-
-=== NEW DESIGN (Apple-style) ===
-Upload ONE extra file with the others: kfm-icons.js  (it turns every emoji into a classic line icon; icons are Lucide, ISC licence).
-All pages now use the same clean design: white / light grey, one green accent, Inter font, no emoji, quiet animation.
-Changed: index.html, admin.html, KFM_Advanced_Admin.html, about/contact/delivery/recipes/tips.html, site.css. New: kfm-icons.js.
-Settings block (firebaseUrl / apiKey) and all shop logic are unchanged.
-
-SOCIAL ICONS (footer + Visit panel)
-  In index.html, find  social:{x:"",telegram:"",facebook:"...",instagram:"",tiktok:"",youtube:""}  and paste your page links (https://...).
-  Only links you fill in are shown. WhatsApp is shown automatically.
-SCROLL SCENE
-  The apple-stack section (id="stack") is in index.html. "Buy now" opens the basket checkout if the basket has items, otherwise jumps to the shop.
+LIMITS
+  Languages are English and Bangla (the old 10-language switch was not rebuilt).
+  The admin screens are your existing admin.html; only the Inbox tab was redesigned.
+  Product photos: none are included. Cards show a coloured tile with an illustration until you add photos
+  (admin camera button, or files in images/ named as in the admin photo checklist).
+  I tested everything in a browser in Local mode (no Firebase). Cloud mode uses the same data layer as before,
+  but please place 2-3 test orders and send a test chat message after you publish.

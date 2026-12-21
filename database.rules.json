@@ -219,7 +219,7 @@
             ".validate": "newData.val() === 'c' || newData.val() === 'a'"
           },
           "t": {
-            ".validate": "newData.val() === 'm' || newData.val() === 'p'"
+            ".validate": "newData.val() === 'm' || newData.val() === 'p' || newData.val() === 'o'"
           },
           "ts": {
             ".validate": "newData.isNumber()"
@@ -241,7 +241,37 @@
           },
           "$other": {
             ".validate": "false"
+          },
+          "on": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "ot": {
+            ".validate": "newData.isNumber()"
           }
+        }
+      }
+    },
+    "chatSeen": {
+      "$cid": {
+        ".read": "$cid.matches(/^[a-z0-9]{16,40}$/)",
+        ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+        ".validate": "newData.isNumber()"
+      }
+    },
+    "chatTyping": {
+      "$cid": {
+        ".validate": "$cid.matches(/^[a-z0-9]{16,40}$/)",
+        ".read": "$cid.matches(/^[a-z0-9]{16,40}$/)",
+        "c": {
+          ".write": "$cid.matches(/^[a-z0-9]{16,40}$/)",
+          ".validate": "newData.isNumber()"
+        },
+        "a": {
+          ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": "false"
         }
       }
     }
