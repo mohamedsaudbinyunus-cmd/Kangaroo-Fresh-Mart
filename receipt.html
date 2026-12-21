@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Receipt – Kangaroo Fresh Mart</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0a2a1f">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="kfm.css">
+<style>
+body{min-height:100dvh;display:grid;place-items:start center;padding:20px 14px 40px;background:var(--deep)}
+.rp{width:min(460px,100%);background:#fff;color:#1b1b1b;border-radius:18px;padding:26px 22px 30px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;padding-bottom:36px}
+.rp header{display:flex;align-items:center;gap:12px;border-bottom:2px dashed #cfd8cf;padding-bottom:16px;margin-bottom:14px}
+.rp header img{width:48px;height:48px;border-radius:12px}
+.rp h1{font-size:22px}.rp small{color:#5b6c63}
+.ono{display:inline-block;background:#ffb81c;color:#2b1c00;font:800 22px var(--f-d);letter-spacing:.06em;padding:4px 14px;border-radius:8px;margin:2px 0 8px}
+.rp .meta{display:grid;gap:2px;margin-bottom:14px;font-size:15px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #e6eee6;font-size:16px}
+.ln span:first-child{min-width:0;word-break:break-word}
+.tt{display:flex;justify-content:space-between;font-size:15.5px;padding:4px 0;color:#41524a}
+.tt.big{font:800 26px var(--f-d);color:#10201a;border-top:2px dashed #cfd8cf;margin-top:8px;padding-top:12px}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.act .btn{flex:1}
+.bad{color:#fff;text-align:center;max-width:420px}
+@media print{body{background:#fff;padding:0}.rp{box-shadow:none;-webkit-mask:none;mask:none}.act{display:none}}
+</style></head><body>
+<div id="r"></div>
+<script src="kfm-config.js"></script>
+<script>
+(function(){
+var r=document.getElementById("r");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return "৳"+Math.round(+n||0).toLocaleString("en-US")}
+var o=null;
+try{var h=location.hash.slice(1).replace(/-/g,"+").replace(/_/g,"/");while(h.length%4)h+="=";o=JSON.parse(decodeURIComponent(escape(atob(h))))}catch(e){}
+if(!o||!o.n||!Array.isArray(o.l)){r.innerHTML='<div class="bad"><h1>Receipt not found</h1><p>Scan the QR code on your receipt again, or open the shop.</p><a class="btn mango" href="index.html">Open the shop</a></div>';return}
+var C=window.CONFIG||{};
+var lines=o.l.map(function(l){return '<div class="ln"><span>'+esc(l[0])+' × '+esc(l[1])+'</span><b>'+money(l[2])+'</b></div>'}).join("");
+r.innerHTML='<article class="rp"><header><img src="icon-192.png" alt=""><div><h1>Kangaroo Fresh Mart</h1><small>'+esc(C.address||"")+'</small></div></header>'
++'<div class="ono">'+esc(o.n)+'</div><div class="meta"><span>'+esc(new Date(o.t).toLocaleString())+'</span><span>'+esc(o.m||"")+' · '+esc(o.w||"")+'</span>'+(o.c?'<span>'+esc(o.c)+'</span>':"")+'</div>'
++lines
++'<div style="margin-top:10px"><div class="tt"><span>Subtotal</span><span>'+money(o.s)+'</span></div>'+(o.d?'<div class="tt"><span>Discount</span><span>−'+money(o.d)+'</span></div>':"")+'<div class="tt"><span>Delivery</span><span>'+(o.f?money(o.f):"Free")+'</span></div>'+(o.k?'<div class="tt"><span>Rider tip</span><span>'+money(o.k)+'</span></div>':"")+'<div class="tt big"><span>Total</span><span>'+money(o.T)+'</span></div></div>'
++(o.p||o.x?'<p class="tt" style="margin-top:10px">Paid by: '+esc(o.p||"")+(o.x?' · '+esc(o.x):"")+'</p>':"")
++'<div class="act"><button class="btn" onclick="print()">Print or save PDF</button><a class="btn ghost" style="color:#10201a" href="https://wa.me/'+esc(C.whatsapp||"")+'?text='+encodeURIComponent("Hello, my order "+o.n)+'">WhatsApp us</a></div></article>';
+document.title="Receipt "+o.n+" – Kangaroo Fresh Mart";
+})();
+</script></body></html>

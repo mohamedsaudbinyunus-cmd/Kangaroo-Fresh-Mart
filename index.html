@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kangaroo Fresh Mart – Fresh groceries delivered in Chattogram</title>
+<title>Kangaroo Fresh Mart – Fresh groceries in Brookfield, Victoria</title>
 <meta name="description" content="Vegetables, fruit, fish, meat, dairy and everyday groceries from Kangaroo Fresh Mart. Order online, pay with bKash or Nagad, and get it at your door.">
 <meta name="theme-color" content="#0a2a1f">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="kfm.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Kangaroo Fresh Mart","image":"icon-512.png","address":{"@type":"PostalAddress","addressLocality":"Chattogram","addressCountry":"BD"},"openingHours":"Mo-Su 08:00-22:00"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Kangaroo Fresh Mart","image":"icon-512.png","address":{"@type":"PostalAddress","streetAddress":"4 Bruthen Court","addressLocality":"Brookfield","addressRegion":"VIC","postalCode":"3338","addressCountry":"AU"},"openingHours":"Mo-Su 08:00-22:00"}</script>
 <script>try{if(sessionStorage.getItem("kfm_in")==="1"||/[?&]skip/.test(location.search)||location.hash.length>1)document.documentElement.classList.add("entered")}catch(e){}</script>
 <style>.entered #gate{display:none}</style>
 </head>
@@ -118,7 +118,7 @@
       <h2 id="vH">Come say hello</h2>
       <p id="vA"></p>
       <span class="open" id="vOpen"><i></i><span></span></span>
-      <div class="row"><a class="btn mango" id="vWa" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" id="vPh">Call</a><button class="btn ghost" type="button" id="vChat">Chat</button></div>
+      <div class="row"><a class="btn mango" id="vWa" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" id="vPh">Call</a><a class="btn ghost" id="vMap" target="_blank" rel="noopener">Directions</a><button class="btn ghost" type="button" id="vChat">Chat</button></div>
     </div>
     <div class="hours" id="hours"></div>
   </div>
@@ -144,6 +144,7 @@
 <script src="kfm-data.js"></script>
 <script src="kfm-core.js"></script>
 <script src="kfm-shell.js"></script>
+<script src="qr.js"></script>
 <script src="kfm-app.js"></script>
 <script src="kfm-chat.js"></script>
 </body>

@@ -15,7 +15,7 @@ var T={
  shop:["Shop","দোকান"],deals:["Deals","অফার"],how:["How it works","কীভাবে কাজ করে"],visit:["Visit us","আমাদের ঠিকানা"],
  about:["About","আমাদের কথা"],delivery:["Delivery","ডেলিভারি"],recipes:["Recipes","রেসিপি"],tips:["Fresh tips","তাজা টিপস"],contact:["Contact","যোগাযোগ"],
  basket:["Basket","ঝুড়ি"],orders:["My orders","আমার অর্ডার"],
- fabout:["Fresh food, fair prices, friendly faces. Chattogram, Bangladesh.","তাজা খাবার, ন্যায্য দাম, হাসিমুখ সেবা। চট্টগ্রাম, বাংলাদেশ।"],
+ fabout:["Fresh food, fair prices, friendly faces. Brookfield, Victoria, Australia.","তাজা খাবার, ন্যায্য দাম, হাসিমুখ সেবা। ব্রুকফিল্ড, ভিক্টোরিয়া, অস্ট্রেলিয়া।"],
  explore:["Explore","দেখুন"],help:["Help","সহায়তা"],follow:["Follow us","আমাদের সাথে থাকুন"],
  rights:["All rights reserved.","সর্বস্বত্ব সংরক্ষিত।"],
  chat:["Chat with us","আমাদের সাথে চ্যাট করুন"]
@@ -59,6 +59,7 @@ K.social=function(c){var h="";["facebook","instagram","x","telegram","tiktok","y
  if(c.whatsapp)h+='<a href="https://wa.me/'+K.esc(c.whatsapp)+'" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="'+SOC.whatsapp+'"/></svg></a>';return h};
 
 /* ---- open-now ---- */
+K.mapUrl=function(){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((window.CONFIG||{}).address||"")};
 K.isOpen=function(){var c=window.CONFIG||{},h=new Date().getHours()+new Date().getMinutes()/60;return h>=(c.openHour==null?8:c.openHour)&&h<(c.closeHour==null?22:c.closeHour)};
 
 /* ---- toast ---- */

@@ -12,7 +12,7 @@ const CONFIG={
  whatsapp:"8801882475941",      // country code first, no + sign
  phone:"+880 1882 475941",
  nagad:"01882475941",
- address:"Your shop address, area, city",
+ address:"4 Bruthen Court, Brookfield VIC 3338, Australia",
  hours:"Daily, 8:00 am – 10:00 pm",
  currency:"৳",
  sizes:{s:{en:"Small",bn:"ছোট",x:.85},m:{en:"Medium",bn:"মাঝারি",x:1},b:{en:"Big",bn:"বড়",x:1.2}}, // SAMPLE: x = price multiplier vs the listed price
