@@ -45,7 +45,7 @@ var S={
  eTrx:["Enter the TrxID or reference from your payment.","পেমেন্টের TrxID বা রেফারেন্স লিখুন।"],eTrxF:["TrxID should be 8–14 letters or numbers.","TrxID ৮–১৪টি অক্ষর বা সংখ্যা হবে।"],eTrxD:["This TrxID was already used on another order.","এই TrxID আগের অর্ডারে ব্যবহার হয়েছে।"],
  sendTo:["Send money to","এই নম্বরে টাকা পাঠান"],amount:["Amount","পরিমাণ"],trx:["TrxID / reference","TrxID / রেফারেন্স"],from:["Sent from (number)","যে নম্বর থেকে পাঠিয়েছেন"],
  payHint:["Pay when your order arrives.","অর্ডার পৌঁছালে পরিশোধ করুন।"],
- scan:["Scan for receipt","রিসিটের জন্য স্ক্যান"],rcpB:["Receipt","রিসিট"],
+ scan:["Scan to visit our website","ওয়েবসাইট দেখতে স্ক্যান করুন"],rcpB:["Receipt","রিসিট"],
  placed:["Order placed","অর্ডার হয়েছে"],placedP:["We will confirm it shortly. Keep your order number.","শীঘ্রই নিশ্চিত করব। অর্ডার নম্বরটি রাখুন।"],
  wa:["Send on WhatsApp","হোয়াটসঅ্যাপে পাঠান"],print:["Print receipt","রসিদ প্রিন্ট"],done:["Done","শেষ"],track:["Track order","অর্ডার ট্র্যাক"],
  ordT:["My orders","আমার অর্ডার"],ordNone:["No orders on this device yet.","এই ডিভাইসে এখনও কোনো অর্ডার নেই।"],
@@ -271,12 +271,12 @@ function rcUrl(d){var base=location.href.replace(/[#?].*$/,"").replace(/[^\/]*$/
  if(u.length>900){o.p="";o.l=o.l.map(function(l){return[l[0],l[1].slice(0,16),l[2]]});u=base+b64(o)}
  if(u.length>1500){o.l=[[d.lines.length,"items",d.sub]];u=base+b64(o)}return u}
 function qrSvg(text){try{var q=qrcode(0,"L");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:12,scalable:true})}catch(e){return ""}}
-function doneView(d){$("coT").textContent=s("placed");var P=rcParts(d),qr=qrSvg(rcUrl(d));
+function doneView(d){$("coT").textContent=s("placed");var P=rcParts(d),qr=kfmSiteUrl()?qrSvg(kfmSiteUrl()):"";
  $("coB").innerHTML='<div class="done"><div class="ok"><svg viewBox="0 0 24 24" class="ic"><path d="M5 13l4 4L19 7"/></svg></div><h3>'+s("placed")+'</h3><div class="ono">'+esc(d.no)+'</div><p class="mut">'+s("placedP")+'</p></div>'
- +'<div class="rcpt" id="rcp"><div class="rh"><pre>'+esc(P.head)+'</pre>'+(qr?'<figure class="qr">'+qr+'<figcaption>'+s("scan")+'</figcaption></figure>':"")+'</div><pre class="rb">'+esc(P.body)+'</pre></div>'
+ +'<div class="rcpt" id="rcp"><div class="rh"><pre>'+esc(P.head)+'</pre>'+(qr?'<figure class="qr">'+qr+'<figcaption>'+s("scan")+'</figcaption></figure>':"")+'</div><pre class="rb">'+esc(P.body)+'</pre>'+'</div>'
  +'<div class="row2" style="flex-wrap:wrap"><a class="btn mango" id="dWa" target="_blank" rel="noopener">'+s("wa")+'</a><button class="btn ghost" id="dPr">'+s("print")+'</button></div><div class="row2" style="margin-top:10px"><button class="btn ghost" id="dTr">'+s("track")+'</button><button class="btn" data-close>'+s("done")+'</button></div>';
  $("dWa").href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(rcText(d));
- $("dPr").onclick=function(){var w=window.open("","_blank","width=440,height=700");if(!w)return;w.document.write('<meta name=viewport content="width=device-width"><div style="font:14px/1.5 monospace;padding:16px;max-width:420px"><div style="display:flex;justify-content:space-between;gap:12px"><pre style="margin:0;white-space:pre-wrap">'+esc(P.head)+'</pre><div style="width:110px;flex:none">'+qr+'</div></div><pre style="margin:0;white-space:pre-wrap">'+esc(P.body)+'</pre></div>');w.document.close();w.focus();setTimeout(function(){w.print()},300)};
+ $("dPr").onclick=function(){var w=window.open("","_blank","width=440,height=700");if(!w)return;w.document.write('<meta name=viewport content="width=device-width"><div style="font:14px/1.5 monospace;padding:16px;max-width:420px"><div style="display:flex;justify-content:space-between;gap:12px"><pre style="margin:0;white-space:pre-wrap">'+esc(P.head)+'</pre><div style="width:110px;flex:none">'+qr+'</div></div><pre style="margin:0;white-space:pre-wrap">'+esc(P.body)+'</pre>'+'</div>');w.document.close();w.focus();setTimeout(function(){w.print()},300)};
  $("dTr").onclick=function(){closeAll();openOrders()}}
 
 /* ================= my orders ================= */
@@ -284,7 +284,7 @@ var STAT_ORDER=["Pending","Paid","Delivered"];
 function openOrders(){drawOrders();open($("od"));checkStatus()}
 function drawOrders(){var h=jget("kfm_orders",[]);
  $("odB").innerHTML=h.length?h.map(function(o){var st=o.status||"Pending",i=Math.max(0,STAT_ORDER.indexOf(st));
-  return '<div class="ord"><div class="top"><b>'+esc(o.no)+'</b><span class="st '+esc(st)+'">'+esc(S[st]?s(st):st)+'</span></div><small class="mut">'+new Date(o.time).toLocaleString()+' · '+money(o.total)+'</small>'+(o.note?'<p style="margin:8px 0 0">'+esc(o.note)+'</p>':"")+(o.rc?'<button class="btn ghost sm" style="margin-top:10px" data-rcv="'+esc(o.no)+'">'+s("rcpB")+' · QR</button>':"")
+  return '<div class="ord"><div class="top"><b>'+esc(o.no)+'</b><span class="st '+esc(st)+'">'+esc(S[st]?s(st):st)+'</span></div><small class="mut">'+new Date(o.time).toLocaleString()+' · '+money(o.total)+'</small>'+(o.note?'<p style="margin:8px 0 0">'+esc(o.note)+'</p>':"")+(o.rc?'<button class="btn ghost sm" style="margin-top:10px" data-rcv="'+esc(o.no)+'">'+s("rcpB")+'</button>':"")
   +(st==="Cancelled"?"":'<div class="track">'+STAT_ORDER.map(function(x,j){return '<i class="'+(j<=i?"on":"")+'"></i>'}).join("")+'</div>')+'</div>'}).join(""):'<p class="mut">'+s("ordNone")+'</p>'}
 function checkStatus(){var h=jget("kfm_orders",[]);if(!h.length||!KFM.statuses)return;
  KFM.statuses(h.map(function(x){return x.no})).then(function(r){var ch=false;h.forEach(function(o){var v=r[o.no];if(v&&v.s&&(v.s!==o.status||(v.n||"")!==(o.note||""))){o.status=v.s;o.note=v.n||"";ch=true}});if(ch){jset("kfm_orders",h);if($("od").classList.contains("on"))drawOrders()}}).catch(function(){})}

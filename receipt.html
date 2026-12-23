@@ -23,6 +23,8 @@ body{min-height:100dvh;display:grid;place-items:start center;padding:20px 14px 4
 </style></head><body>
 <div id="r"></div>
 <script src="kfm-config.js"></script>
+<script src="qr.js"></script>
+<script src="site-qr.js"></script>
 <script>
 (function(){
 var r=document.getElementById("r");
@@ -38,7 +40,7 @@ r.innerHTML='<article class="rp"><header><img src="icon-192.png" alt=""><div><h1
 +lines
 +'<div style="margin-top:10px"><div class="tt"><span>Subtotal</span><span>'+money(o.s)+'</span></div>'+(o.d?'<div class="tt"><span>Discount</span><span>−'+money(o.d)+'</span></div>':"")+'<div class="tt"><span>Delivery</span><span>'+(o.f?money(o.f):"Free")+'</span></div>'+(o.k?'<div class="tt"><span>Rider tip</span><span>'+money(o.k)+'</span></div>':"")+'<div class="tt big"><span>Total</span><span>'+money(o.T)+'</span></div></div>'
 +(o.p||o.x?'<p class="tt" style="margin-top:10px">Paid by: '+esc(o.p||"")+(o.x?' · '+esc(o.x):"")+'</p>':"")
-+'<div class="act"><button class="btn" onclick="print()">Print or save PDF</button><a class="btn ghost" style="color:#10201a" href="https://wa.me/'+esc(C.whatsapp||"")+'?text='+encodeURIComponent("Hello, my order "+o.n)+'">WhatsApp us</a></div></article>';
++kfmSiteQrBlock()+'<div class="act"><button class="btn" onclick="print()">Print or save PDF</button><a class="btn ghost" style="color:#10201a" href="https://wa.me/'+esc(C.whatsapp||"")+'?text='+encodeURIComponent("Hello, my order "+o.n)+'">WhatsApp us</a></div></article>';
 document.title="Receipt "+o.n+" – Kangaroo Fresh Mart";
 })();
 </script></body></html>
